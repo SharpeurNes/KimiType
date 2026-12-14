@@ -47,7 +47,7 @@ window.KimiType.ARCHETYPES = [
     tagline: 'No plan, maximum heart, 100% main-character momentum.',
     description:
       'Pure main-character sparks—you kick open every locked door with confetti and somehow turn chaos into magic.',
-    verdictQuote: '"Two rules broken, zero regrets, maximum joy!"',
+    verdictQuote: '"Zero boredom from the first bell to the fireworks!"',
     colors: ['#ff6b9d', '#ffd166'],
     profile: { chaos: 5, empathy: 5, strategy: 1, mystery: 1, composure: 0 },
     character: {
@@ -151,7 +151,7 @@ window.KimiType.ARCHETYPES = [
     tagline: 'Dry humor, razor instincts, zero tolerance for nonsense.',
     description:
       'Zero tolerance for nonsense—while others give speeches about destiny, you already fixed it and grabbed coffee.',
-    verdictQuote: '"Unbothered through an eclipse. Pure respect."',
+    verdictQuote: '"You stayed calm through the entire day. Pure respect."',
     colors: ['#94a3b8', '#5ce1e6'],
     profile: { composure: 5, mystery: 4, chaos: 3, strategy: 2, empathy: 0 },
     character: {

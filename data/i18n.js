@@ -1,5 +1,5 @@
 /* ==========================================================================
-   KimiType — Internationalization (EN default / FR full translation)
+   KimiType — Internationalization (EN default / Natural Idiomatic FR)
    ========================================================================== */
 
 window.KimiType = window.KimiType || {};
@@ -11,13 +11,13 @@ window.KimiType.I18N = (function () {
   const UI = {
     en: {
       pageTitle: 'KimiType — A Visual Novel Personality & Archetype Quiz',
-      eyebrow: 'ASTRALVEIL ACADEMY // ROUTE 01',
+      eyebrow: 'ASTRALVEIL ACADEMY // DAY 01',
       subtitle: 'A Visual Novel Personality & Archetype Quiz',
       hookHtml:
-        'Wake up at midnight inside <strong>Astralveil Academy</strong>. Meet five chaotic students, survive <strong>15 quick dilemmas</strong>, and unlock your downloadable anime archetype card.',
+        'It’s your first day as a transfer student at <strong>Astralveil Academy</strong>. From morning arrival to the evening fireworks, make <strong>15 choices</strong> and unlock your downloadable anime archetype card.',
       startBtn: 'Start Route',
-      metaScenes: '<strong>15</strong> Quick Scenes',
-      metaCast: '<strong>5</strong> Academy Cast',
+      metaScenes: '<strong>15</strong> Story Scenes',
+      metaCast: '<strong>5</strong> Classmates',
       metaArchetypes: '<strong>8</strong> Anime Archetypes',
       sceneLabel: 'Scene',
       restartTitle: 'Return to Title Screen',
@@ -46,46 +46,46 @@ window.KimiType.I18N = (function () {
       toastError: 'Could not export card image—please try again.'
     },
     fr: {
-      pageTitle: 'KimiType — Quiz de Personnalité & Archétype Visual Novel',
-      eyebrow: 'ACADÉMIE ASTRALVEIL // ROUTE 01',
-      subtitle: 'Un Quiz de Personnalité & Archétype façon Visual Novel',
+      pageTitle: 'KimiType — Quiz de Personnalité Visual Novel',
+      eyebrow: 'ACADÉMIE ASTRALVEIL // JOUR 01',
+      subtitle: 'Un quiz de personnalité façon Visual Novel',
       hookHtml:
-        'Réveille-toi à minuit à <strong>l’Académie Astralveil</strong>. Rencontre cinq élèves hauts en couleur, survis à <strong>15 dilemmes rapides</strong> et débloque ta carte d’archétype anime à télécharger.',
-      startBtn: 'Lancer la Route',
-      metaScenes: '<strong>15</strong> Scènes Rapides',
-      metaCast: '<strong>5</strong> Personnages',
+        'C’est ta rentrée comme nouvel élève à <strong>l’Académie Astralveil</strong>. Du matin jusqu’au feu d’artifice du soir, fais <strong>15 choix</strong> et débloque ta carte d’archétype anime.',
+      startBtn: 'Commencer',
+      metaScenes: '<strong>15</strong> Scènes',
+      metaCast: '<strong>5</strong> Élèves',
       metaArchetypes: '<strong>8</strong> Archétypes Anime',
       sceneLabel: 'Scène',
-      restartTitle: 'Retour à l’écran titre',
-      hintTyping: 'Clique n’importe où pour finir',
+      restartTitle: 'Retour à l’accueil',
+      hintTyping: 'Clique n’importe où pour passer',
       hintChoose: 'Choisis ta réponse',
       hintContinue: 'Clique n’importe où pour continuer',
-      hintReveal: 'Clique n’importe où pour révéler ton KimiType',
-      verdictPill: 'TON VRAI ARCHÉTYPE',
-      cardBrand: 'Carte de Profil KimiType',
+      hintReveal: 'Clique n’importe où pour découvrir ton résultat',
+      verdictPill: 'TON ARCHÉTYPE',
+      cardBrand: 'Carte KimiType',
       cardBrandUpper: 'CARTE DE PROFIL KIMITYPE',
-      cardFooter: 'KimiType • Quiz Visual Novel & Archétype',
+      cardFooter: 'KimiType • Quiz Visual Novel',
       astralArchive: 'ARCHIVE ASTRALE',
-      astralCrest: 'Blason Astral',
-      iconicResonance: 'Résonance Iconique',
-      iconicResonanceUpper: 'RÉSONANCE ICONIQUE',
-      statsTitle: 'Analyse de Résonance',
-      statsTitleUpper: 'ANALYSE DE RÉSONANCE',
-      duoLabel: '✦ Meilleur Duo',
+      astralCrest: 'Blason',
+      iconicResonance: 'Personnage miroir',
+      iconicResonanceUpper: 'PERSONNAGE MIROIR',
+      statsTitle: 'Tes traits dominants',
+      statsTitleUpper: 'TES TRAITS DOMINANTS',
+      duoLabel: '✦ Meilleur duo',
       duoLabelUpper: '✦ MEILLEUR DUO',
-      nemesisLabel: '⚡ Némésis Naturel',
-      nemesisLabelUpper: '⚡ NÉMÉSIS NATUREL',
-      downloadBtn: 'Télécharger la Carte',
+      nemesisLabel: '⚡ Rival naturel',
+      nemesisLabelUpper: '⚡ RIVAL NATUREL',
+      downloadBtn: 'Télécharger ma carte',
       playAgainBtn: 'Rejouer',
-      toastGenerating: 'Génération de ta carte PNG...',
-      toastSaved: 'Carte de profil enregistrée en PNG !',
-      toastError: 'Impossible d’exporter l’image — réessaie.'
+      toastGenerating: 'Création de ta carte PNG...',
+      toastSaved: 'Carte téléchargée en PNG !',
+      toastError: 'Erreur lors du téléchargement — réessaie.'
     }
   };
 
   const AXES_FR = {
     strategy: 'Stratégie',
-    chaos: 'Chaos',
+    chaos: 'Spontanéité',
     empathy: 'Empathie',
     composure: 'Sang-froid',
     mystery: 'Mystère'
@@ -93,301 +93,301 @@ window.KimiType.I18N = (function () {
 
   const EXPRESSIONS_FR = {
     neutral: 'Calme',
-    happy: 'Ravi',
+    happy: 'Souriant',
     surprised: 'Surpris',
-    teasing: 'Moqueur',
+    teasing: 'Taquin',
     serious: 'Sérieux'
   };
 
   const ROLES_FR = {
-    sora: 'Archiviste d’Astralveil',
-    milo: 'Rival Arrogant',
-    akane: 'Préfète Tsundere',
-    yuki: 'Bibliothécaire Kuudere',
-    hana: 'Senpai du Conservatoire'
+    sora: 'Guide des nouveaux',
+    milo: 'Rival arrogant',
+    akane: 'Déléguée tsundere',
+    yuki: 'Membre du Conseil',
+    hana: 'Organisatrice de la fête'
   };
 
   const ARCHETYPES_FR = {
     'calculating-kuudere': {
-      title: 'Kuudere Calculateur',
-      badge: 'Tacticien Glacial',
-      tagline: 'Trois coups d’avance, zéro mot superflu.',
+      title: 'Kuudere Stratège',
+      badge: 'Esprit brillant',
+      tagline: 'Toujours trois coups d’avance, sans jamais élever la voix.',
       description:
-        'Calme, vif et toujours trois coups d’avance — tu zappes le drama et domines le plateau sans hausser la voix.',
-      verdictQuote: '« Tu avais lu toute la partie avant même le premier coup. »',
+        'Tu gardes ton sang-froid en toute situation et tu repères toujours la meilleure solution pendant que les autres paniquent.',
+      verdictQuote: '« Tu avais déjà une longueur d’avance dès le matin. »',
       duo: {
         title: 'Onee-san Protectrice',
-        note: 'Elle gère l’humain, tu orchestres le plan parfait.'
+        note: 'Elle met tout le monde à l’aise pendant que tu gères le plan.'
       },
       nemesis: {
         title: 'Genki Chaotique',
-        note: 'Imprévisible, ne lit aucun plan, gagne quand même.'
+        note: 'Impossible à prévoir, improvise tout et s’en sort quand même.'
       }
     },
     'chaotic-genki': {
       title: 'Genki Chaotique',
-      badge: 'Électron Libre',
-      tagline: 'Zéro plan, cœur immense, 100 % énergie de héros.',
+      badge: 'Énergie pure',
+      tagline: 'Zéro plan, un cœur immense et une bonne humeur contagieuse.',
       description:
-        'De pures étincelles de protagoniste — tu ouvres chaque porte fermée avec des confettis et transformes le chaos en magie.',
-      verdictQuote: '« Deux règles brisées, zéro regret, 100 % bonne humeur ! »',
+        'Tu fonces à l’instinct, tu fais rire toute la salle et tu transformes chaque imprévu en meilleur moment de la journée.',
+      verdictQuote: '« Avec toi, impossible de s’ennuyer une seule seconde ! »',
       duo: {
         title: 'Tsundere au Cœur Tendre',
-        note: 'Tu crées l’aventure ; elle prévoit secrètement les snacks.'
+        note: 'Tu l’entraînes dans tes délires et elle veille sur toi en secret.'
       },
       nemesis: {
-        title: 'Kuudere Calculateur',
-        note: 'Son plan en 40 étapes n’a pas survécu à ton étape 1.'
+        title: 'Kuudere Stratège',
+        note: 'Il adore tout planifier ; tu improvises tout dès la première minute.'
       }
     },
     'soft-hearted-tsundere': {
       title: 'Tsundere au Cœur Tendre',
-      badge: 'Épines & Cœur d’Or',
-      tagline: 'Répliques piquantes dehors, loyauté absolue dedans.',
+      badge: 'Piquant mais loyal',
+      tagline: 'Un peu grognon dehors, mais toujours là quand ça compte.',
       description:
-        'Tout en répliques piquantes dehors — et pourtant le premier à veiller toute la nuit pour aider tes amis.',
-      verdictQuote: '« Tu as joué les indifférents, mais ton cœur t’a trahi ! »',
+        'Tu ne montres pas facilement ce que tu ressens, pourtant tu es toujours le premier à aider tes amis sans hésiter.',
+      verdictQuote: '« Tu fais semblant d’être indifférent, mais on a vu ton grand cœur ! »',
       duo: {
         title: 'Genki Chaotique',
-        note: 'Chambrage non-stop et soutien sans faille.'
+        note: 'Vous vous chambrez sans arrêt, mais vous vous soutenez à fond.'
       },
       nemesis: {
         title: 'Farceur Charismatique',
-        note: 'Sait toujours quel bouton presser pour te faire rougir.'
+        note: 'Il adore te taquiner juste pour voir ta réaction.'
       }
     },
     'midnight-solitary-mage': {
-      title: 'Mage Solitaire de Minuit',
-      badge: 'Érudit Nocturne',
-      tagline: 'Collectionneur de secrets pendant que le monde dort.',
+      title: 'Esprit Solitaire',
+      badge: 'Observateur fin',
+      tagline: 'Discret, indépendant et bien plus malin qu’on ne le pense.',
       description:
-        'Indépendant, fin observateur et discrètement brillant — tu désamorces les tempêtes avec une sagesse rare.',
-      verdictQuote: '« Sage, insaisissable et un brin mystique. »',
+        'Tu n’as pas besoin d’attirer la lumière : tu observes en silence et tu règles les problèmes avec une logique imparable.',
+      verdictQuote: '« Calme, discret et étonnamment perspicace. »',
       duo: {
         title: 'Dandere Rêveur',
-        note: 'Silences complices sous les étoiles, zéro pression.'
+        note: 'Vous appréciez le calme ensemble, sans jamais forcer la conversation.'
       },
       nemesis: {
         title: 'Genki Chaotique',
-        note: 'A débarqué dans ton sanctuaire calme à 2h du matin.'
+        note: 'Un peu trop bruyant quand tu veux juste rester tranquille.'
       }
     },
     'protective-onee-san': {
       title: 'Onee-san Protectrice',
-      badge: 'Gardienne de Velours',
-      tagline: 'Sourire doux, nerf d’acier, gardienne de ton groupe.',
+      badge: 'Force tranquille',
+      tagline: 'Un sourire rassurant et une vraie présence sur qui compter.',
       description:
-        'Chaleur naturelle et calme olympien — tout le monde respire mieux près de toi, gare à qui touche aux tiens.',
-      verdictQuote: '« Chaque pièce s’apaise dès que tu y entres. »',
+        'Tu prends naturellement soin des autres, tu apaises les tensions et personne n’ose s’en prendre à tes proches.',
+      verdictQuote: '« Tout le monde se sent tout de suite mieux autour de toi. »',
       duo: {
         title: 'Dandere Rêveur',
-        note: 'Tu offres le refuge où sa douceur peut enfin briller.'
+        note: 'Ta bienveillance l’aide à prendre confiance en un clin d’œil.'
       },
       nemesis: {
         title: 'Antihéros Impassible',
-        note: 'Refuse ton aide, fait cavalier seul, revient blessé.'
+        note: 'Fait toujours cavalier seul et refuse qu’on s’inquiète pour lui.'
       }
     },
     'deadpan-antihero': {
       title: 'Antihéros Impassible',
-      badge: 'Loup Solitaire',
-      tagline: 'Humour sec, réflexes affûtés, zéro blabla.',
+      badge: 'Sang-froid total',
+      tagline: 'Humour sec, zéro blabla et efficacité redoutable.',
       description:
-        'Tolérance zéro pour le blabla — pendant les grands discours, tu as déjà réglé la crise et pris un café noir.',
-      verdictQuote: '« Imperturbable face à une éclipse. Respect total. »',
+        'Pendant que les autres hésitent ou s’agitent, tu vas droit au but avec un calme qui force le respect.',
+      verdictQuote: '« Rien ne te fait perdre ton calme. Franchement, respect. »',
       duo: {
-        title: 'Kuudere Calculateur',
-        note: 'Un seul regard suffit pour valider tout un plan.'
+        title: 'Kuudere Stratège',
+        note: 'Pas besoin de longs discours : un regard suffit pour vous comprendre.'
       },
       nemesis: {
         title: 'Onee-san Protectrice',
-        note: 'Veut te forcer à te reposer. Très déstabilisant.'
+        note: 'Elle s’inquiète trop pour toi alors que tu gères très bien seul.'
       }
     },
     'dreamy-dandere': {
       title: 'Dandere Rêveur',
-      badge: 'Empathe Stellaire',
-      tagline: 'Regard doux, toute une galaxie derrière les yeux.',
+      badge: 'Doux & intuitif',
+      tagline: 'Discret au premier abord, mais profondément attentif aux autres.',
       description:
-        'Discret, intuitif et secrètement courageux — tu perçois chaque émotion cachée que tous les autres ratent.',
-      verdictQuote: '« Pas feutrés, intuition fine, cœur d’étoile. »',
+        'Tu remarques les petits détails et les émotions que personne d’autre ne voit, avec une gentillesse qui marque les esprits.',
+      verdictQuote: '« Une présence douce, sincère et pleine d’attention. »',
       duo: {
         title: 'Onee-san Protectrice',
-        note: 'Douceur bienveillante et intuition en parfaite harmonie.'
+        note: 'Beaucoup de douceur et une vraie complicité naturelle.'
       },
       nemesis: {
         title: 'Farceur Charismatique',
-        note: 'Trop bruyant, trop théâtral, veut toujours te mettre sur scène.'
+        note: 'Trop exubérant et adore te pousser sous les projecteurs.'
       }
     },
     'charismatic-trickster': {
       title: 'Farceur Charismatique',
-      badge: 'Fantôme de Velours',
-      tagline: 'Sourire malicieux, esprit vif, un as dans la manche.',
+      badge: 'Malin & audacieux',
+      tagline: 'Sourire en coin, répartie éclair et toujours une idée derrière la tête.',
       description:
-        'Esprit éclair et charme redoutable — tu plies juste assez les règles pour voler la vedette à chaque scène.',
-      verdictQuote: '« Brillant, malicieux et impossible à prévoir ! »',
+        'Tu sais exactement comment surprendre ton monde : un mélange malin d’audace, d’humour et de flair.',
+      verdictQuote: '« Imprévisible, malin et impossible à ignorer ! »',
       duo: {
         title: 'Antihéros Impassible',
-        note: 'Tu crées le spectacle ; il soupire et efface les traces.'
+        note: 'Tu lances les idées folles ; il garde la tête froide pour assurer derrière.'
       },
       nemesis: {
         title: 'Tsundere au Cœur Tendre',
-        note: 'Jure être immunisée à ton charme (en criant très fort).'
+        note: 'Elle refuse de céder à ton charme (même si ça l’amuse en secret).'
       }
     }
   };
 
-  // French translations indexed by scene.id (1..15)
+  // Natural idiomatic French for all 15 continuous school-day scenes
   const STORY_FR = {
     1: {
-      location: 'Cour Étoilée',
-      intro: ['Oups, tu t’es réveillé sous les lanternes de minuit — et ton parchemin est vierge ! Ton premier réflexe ?'],
+      location: '8h15 · Portail du lycée',
+      intro: ['Bienvenue à l’Académie Astralveil ! Moi c’est Sora, je vais te faire visiter pour ta rentrée. Prêt pour ce premier jour ?'],
       choices: [
-        { text: 'Repérer les sorties et lire les règles.', reaction: 'Direct en mode détective ? Sacré instinct.' },
-        { text: 'Réclamer le dortoir le plus stylé.', reaction: 'Haha, audacieux trente secondes après le réveil !' },
-        { text: 'Lui demander d’abord si elle va bien.', reaction: 'Oh, tu prends de mes nouvelles ? Déjà mon transfert préféré.' },
-        { text: 'Fixer la lune en silence.', reaction: 'Silence total de protagoniste... ok, j’ai des frissons.' }
+        { text: 'Regarder d’abord le plan et l’emploi du temps.', reaction: 'Tu t’organises déjà ? Tu aimes bien tout anticiper.' },
+        { text: 'Super motivé, ça va être une super journée !', reaction: 'J’adore ton enthousiasme ! On ne va pas s’ennuyer.' },
+        { text: 'La remercier chaleureusement de t’accueillir.', reaction: 'Tu es vraiment sympa, je suis contente de te guider !' },
+        { text: 'Hocher doucement la tête et observer les lieux.', reaction: 'Plutôt discret et observateur ? Allez, suis-moi !' }
       ]
     },
     2: {
-      location: 'Portail de l’Académie',
-      intro: ['Hé, déjà perdu, le bleu ? Je parie que tu tiens même pas une semaine ici.'],
+      location: '8h30 · Couloir principal',
+      intro: ['Ah, c’est donc toi le nouvel élève ? Bon courage… la plupart craquent dès la première semaine ici.'],
       choices: [
-        { text: 'Sourire et doubler son pari.', reaction: 'Tch — t’as du cran, hein ? Ça me plaît !' },
-        { text: 'Lui signaler calmement sa cravate tordue.', reaction: 'Q-Quoi ?! Ma cravate c’est du style, tais-toi !' },
-        { text: 'Lui sourire et demander son prénom.', reaction: 'Hein ? Tu t’énerves même pas ? Bizarre...' },
-        { text: 'Passer devant sans dire un mot.', reaction: 'Hé ! Ne m’ignore pas, espèce de mystérieux !' }
+        { text: 'Sourire : « On verra qui tient le mieux. »', reaction: 'Oh, tu as du répondant ! On va voir ça.' },
+        { text: 'Lui faire remarquer calmement sa cravate de travers.', reaction: 'H-Hé ! C’est fait exprès, occupe-toi de tes affaires !' },
+        { text: 'Rester souriant et lui demander son prénom.', reaction: 'Tu ne t’énerves même pas ? …Moi c’est Milo. Bref.' },
+        { text: 'Passer à côté de lui sans rien dire.', reaction: 'Hé ! Ne m’ignore pas comme ça !' }
       ]
     },
     3: {
-      location: 'Couloir Principal',
-      intro: ['H-Hé ! Tu es en retard — p-pas que je t’attendais ou quoi que ce soit !'],
+      location: '8h45 · Devant la classe',
+      intro: ['La cloche va sonner ! Dépêche-toi d’entrer — et ne te fais pas d’idées, je ne t’attendais pas !'],
       choices: [
-        { text: 'La remercier sincèrement d’avoir attendu.', reaction: 'J-J’ai littéralement dit que je n’attendais pas ! Baka !' },
-        { text: 'La taquiner parce qu’elle rougit.', reaction: 'Il fait juste chaud ici ! Avance !' },
-        { text: 'Lui montrer un raccourci plus rapide.', reaction: 'Hmph... ok, ça fait vraiment gagner cinq minutes.' },
-        { text: 'Lui tendre un mystérieux pass doré.', reaction: 'Attends — où tu as trouvé un pass d’or pareil ?!' }
+        { text: 'La remercier gentiment d’avoir tenu la porte.', reaction: 'J-Je passais juste par là ! Entre vite !' },
+        { text: 'La taquiner un peu parce qu’elle a l’air stressée.', reaction: 'Je ne suis pas stressée, je suis déléguée ! Avance !' },
+        { text: 'La rassurer : « Il reste encore deux minutes. »', reaction: 'Mouais… au moins tu fais attention à l’heure.' },
+        { text: 'T’installer tranquillement au fond près de la fenêtre.', reaction: 'Attends… tu es déjà assis ? Tu ne perds pas de temps.' }
       ]
     },
     4: {
-      location: 'Hall Néon de la Guilde',
-      intro: ['Oh non ! Un chaudron fou inonde le hall de mousse pailletée — vite, on fait quoi ?'],
+      location: '10h00 · En classe',
+      intro: ['Exposé surprise en groupe ! Personne n’ose vraiment prendre la parole… quel rôle tu prends ?'],
       choices: [
-        { text: 'Couper la valve proprement.', reaction: 'Si calme et précis ! Pas même une goutte sur tes manches.' },
-        { text: 'Surfer la mousse sur un balai.', reaction: 'Haha, tout le monde a arrêté de paniquer et t’applaudit !' },
-        { text: 'Protéger les premières années paniqués.', reaction: 'Un vrai protecteur — ils t’adorent déjà.' },
-        { text: 'Disparaître discrètement dans l’ombre.', reaction: 'Volatilisé sans laisser de trace ! Zéro drama, je respecte.' }
+        { text: 'Répartir clairement les tâches pour avancer vite.', reaction: 'Super bien organisé ! Tout le monde s’est tout de suite détendu.' },
+        { text: 'Proposer une idée originale pour détendre l’ambiance.', reaction: 'Haha, tout le monde s’est mis à rire et à participer !' },
+        { text: 'Demander d’abord son avis à l’élève le plus timide.', reaction: 'C’était vraiment gentil, ça lui a redonné confiance !' },
+        { text: 'Faire les recherches de ton côté et partager tes notes.', reaction: 'Discret mais hyper efficace. Beau boulot !' }
       ]
     },
     5: {
-      location: 'Bibliothèque Lunaire',
-      intro: ['Ce coffre ne s’ouvre que si tu offres un secret à la gargouille. À toi.'],
+      location: '10h45 · Pause dans la cour',
+      intro: ['Hé le nouveau, un petit défi pour passer la pause ? Un quiz rapide : le perdant paie le déjeuner !'],
       choices: [
-        { text: 'Trouver une faille dans son serment.', reaction: 'Efficace. Tu viens de piéger un sort vieux de 400 ans.' },
-        { text: 'Inventer un complot de chats secrets.', reaction: '...Elle t’a cru. Remarquablement chaotique.' },
-        { text: 'Avouer que tu veux de vrais amis.', reaction: 'Sincérité rare. Même la pierre s’attendrit.' },
-        { text: 'La fixer en silence jusqu’à ce qu’elle cède.', reaction: 'Dix secondes de silence glacial. Elle a plié. Impressionnant.' }
+        { text: 'Accepter direct et proposer un dessert en plus.', reaction: 'Là tu me plais ! Que le meilleur gagne !' },
+        { text: 'Vérifier les règles d’abord, puis le battre nettement.', reaction: 'Quoi, tu connais déjà tout ça ?! C’est pas juste !' },
+        { text: 'Rire et proposer qu’on partage le repas de toute façon.', reaction: 'Tch… dur de rester rivaux si tu es aussi cool.' },
+        { text: 'Répondre sans sourciller puis tourner les talons.', reaction: 'Hé ! Tu ne peux pas gagner et partir comme ça !' }
       ]
     },
     6: {
-      location: 'Cafétéria Crépusculaire',
-      intro: ['Une gorgée de cet Élixir Mystère et je paie ton repas tout le mois. T’as peur ?'],
+      location: '12h15 · À la cantine',
+      intro: ['C’est l’heure de manger ! Il reste une place à trois tables différentes : tu t’assois où ?'],
       choices: [
-        { text: 'L’avaler cul sec sans hésiter.', reaction: 'Attends — tes cheveux brillent ?! Bon, je paie !' },
-        { text: 'Échanger nos verres dès qu’il cligne.', reaction: 'Pffft — pourquoi le MIEN a goût de citron électrique ?!' },
-        { text: 'Refuser et lui offrir un soda melon.', reaction: 'Hmph... bon, le soda melon c’est pas mauvais.' },
-        { text: 'Siroter un café noir sans ciller.', reaction: 'Rha, arrête d’avoir l’air plus cool que moi !' }
+        { text: 'Avec le club d’échecs qui prépare son tournoi.', reaction: 'Ils veulent déjà tous faire une partie contre toi !' },
+        { text: 'Avec la bande animée qui organise la fête du soir.', reaction: 'Le courant passe direct, tu es déjà adopté !' },
+        { text: 'Avec l’élève qui mange tout seul près de la fenêtre.', reaction: 'Regarde comme ça lui fait plaisir d’avoir de la compagnie.' },
+        { text: 'Prendre un café et monter manger au calme sur la terrasse.', reaction: 'Tranquille, posé, avec une belle vue — ça te correspond bien.' }
       ]
     },
     7: {
-      location: 'Toit Étoilé',
-      intro: ['L’équipe de Milo défie notre club ! Aide-moi à préparer le plan — pas que j’aie besoin de toi !'],
+      location: '12h45 · Bibliothèque',
+      intro: ['Quelqu’un vient de renverser tout un chariot de livres juste avant le retour de la documentaliste. Tu fais quoi ?'],
       choices: [
-        { text: 'Tracer une contre-stratégie tout de suite.', reaction: 'Waouh... ce plan est franchement brillant !' },
-        { text: 'Proposer une embuscade aux confettis.', reaction: 'C’est ridicule — attends, Milo DÉTESTE les paillettes...' },
-        { text: 'Soigner d’abord sa main écorchée.', reaction: 'N-Ne mets pas un pansement comme ça ! ...Merci.' },
-        { text: 'Promettre de gérer Milo en solo.', reaction: 'Ne joue pas au loup solitaire ! ...Bon, gagne au moins.' }
+        { text: 'Les trier par rayon pour tout ranger deux fois plus vite.', reaction: 'Efficace. Tout est remis en ordre avec deux minutes d’avance.' },
+        { text: 'En faire un défi chrono pour rigoler un coup.', reaction: 'Méthode un peu folle… mais étonnamment rapide.' },
+        { text: 'Aider Yuki en silence sans en faire toute une histoire.', reaction: '…Merci. La plupart des gens seraient juste partis.' },
+        { text: 'Lui tendre les derniers livres et repartir calmement.', reaction: 'Simple, calme, sans chichi. J’apprécie.' }
       ]
     },
     8: {
-      location: 'Conservatoire Arcanique',
-      intro: ['Un nouveau a changé la carpe de cristal du Directeur en boule disco avant l’inspection !'],
+      location: '14h00 · Couloir des clubs',
+      intro: ['Aïe… je me suis écorché la main avec ces cartons pour la fête. Regarde pas, je gère très bien toute seule !'],
       choices: [
-        { text: 'Rassurer l’élève et inverser le sort.', reaction: 'Doux et posé — crise réglée avec le sourire !' },
-        { text: 'Réécrire deux runes sur le champ.', reaction: 'Tu viens de débugger un sort en dix secondes ?!' },
-        { text: 'Présenter ça comme une "Expo d’Art".', reaction: 'Incroyable — le Directeur a applaudi !' },
-        { text: 'Glisser discrètement une perle lunaire.', reaction: 'Attends — comment tu avais une perle lunaire antique ?!' }
+        { text: 'Prendre le carton le plus lourd et lui tendre un pansement.', reaction: 'H-Hé ! …Bon d’accord, merci pour le pansement.' },
+        { text: 'Aller chercher un chariot à roulettes dans le couloir.', reaction: 'Oh… pourquoi je n’y ai pas pensé plus tôt ?' },
+        { text: 'Faire une petite blague pour la faire sourire en l’aidant.', reaction: 'Fais attention où tu marches ! …Haha, bon merci.' },
+        { text: 'Emporter la moitié devant sans discuter.', reaction: 'Attends-moi ! Pas besoin de faire ton mystérieux…' }
       ]
     },
     9: {
-      location: 'Observatoire Astral',
-      intro: ['Deux guildes rivales réclament cette boussole stellaire. À toi de trancher.'],
+      location: '15h00 · Salle de préparation',
+      intro: ['Catastrophe ! Un pot de peinture s’est renversé sur la bannière de la fête, à deux heures de l’ouverture !'],
       choices: [
-        { text: 'Créer un planning partagé équitable.', reaction: 'Équilibré et logique. Les deux camps acceptent.' },
-        { text: 'Tirer à pile ou face théâtralement.', reaction: 'Chaotique... et bizarrement, personne ne conteste le destin.' },
-        { text: 'La confier à la plus petite guilde.', reaction: 'Un verdict juste. Ils en avaient le plus besoin.' },
-        { text: 'La garder toi-même jusqu’à l’aube.', reaction: 'Froid, décisif et intriguant.' }
+        { text: 'Transformer la tache en ciel étoilé pour sauver le design.', reaction: 'Génial ! C’est encore plus beau qu’avant !' },
+        { text: 'Éponger vite, découper proprement et refaire le lettrage.', reaction: 'Crise évitée, tu as gardé un calme impressionnant !' },
+        { text: 'Rassurer d’abord l’élève qui a fait tomber le pot.', reaction: 'Tu l’as consolé avant même de toucher au pinceau.' },
+        { text: 'Aller chercher une toile de secours et recommencer au calme.', reaction: 'Zéro panique, zéro reproche… juste de l’efficacité.' }
       ]
     },
     10: {
-      location: 'Salon de Minuit',
-      intro: ['Heure libre ! Pas de quête, pas de cloche — comment tu passes ta pause de minuit ?'],
+      location: '15h45 · Gymnase',
+      intro: ['On a presque fini les préparatifs — petite partie de ping-pong devant tout le monde ! Prêt à perdre ?'],
       choices: [
-        { text: 'Battre le Club Stratégie au shogi.', reaction: 'Impitoyable même en pause. Respect.' },
-        { text: 'Lancer un karaoké interdit sur le toit.', reaction: 'Je viens ! Garde-moi un duo !' },
-        { text: 'Discuter avec un première année timide.', reaction: 'Tu mets tout le monde à l’aise sans même forcer.' },
-        { text: 'Lire des grimoires oubliés seul.', reaction: 'Ambiance oiseau de nuit mystérieux — très toi.' }
+        { text: 'Observer son jeu et gagner avec précision.', reaction: 'Impossible… tu as lu tous mes services ! Revanche demain !' },
+        { text: 'Tenter des coups spectaculaires pour chauffer la salle.', reaction: 'Arrête de faire le spectacle, tu me voles le public !' },
+        { text: 'Jouer détendu et le féliciter sur ses beaux coups.', reaction: 'Pas mal, le nouveau ! C’était vraiment une bonne partie.' },
+        { text: 'Marquer un point imparable puis poser tranquillement la raquette.', reaction: 'Attends, c’est tout ?! Pourquoi ça a l’air aussi classe ?!' }
       ]
     },
     11: {
-      location: 'Cour des Duels',
-      intro: ['Attrape ! Un duel rapide à l’épée en bois devant tout le monde — prêt à perdre ?'],
+      location: '16h30 · Salle du Conseil',
+      intro: ['Deux clubs ont réservé la scène principale au même horaire ce soir. Comme tu es neutre, comment tu tranches ?'],
       choices: [
-        { text: 'Le défier à pierre-feuille-ciseaux.', reaction: 'A-Attends pourquoi je stresse sur pierre-feuille-ciseaux ?!' },
-        { text: 'Le désarmer en un mouvement propre.', reaction: 'Hein — mon épée ?! Ok, revanche demain !' },
-        { text: 'Esquiver avec style et saluer la foule.', reaction: 'Arrête de voler ma vedette, frimeur !' },
-        { text: 'Refuser calmement : « Pas nécessaire. »', reaction: 'Gah ! Pourquoi ça sonne aussi classe ?!' }
+        { text: 'Partager le créneau avec une transition propre entre les deux.', reaction: 'Juste et concret. Les deux clubs sont d’accord.' },
+        { text: 'Leur proposer de fusionner pour un spectacle commun.', reaction: 'Inattendu… et pourtant les deux groupes ont l’air ravis.' },
+        { text: 'Donner la priorité au plus petit club qui passe rarement.', reaction: 'Belle décision. Ils méritaient vraiment leur chance.' },
+        { text: 'Régler ça en dix secondes à pile ou face.', reaction: 'Zéro dispute, décision immédiate.' }
       ]
     },
     12: {
-      location: 'Balcon sous la Pluie',
-      intro: ['I-Il pleut des cordes ! Partage mon parapluie — je veux juste pas que tu ruines ma garde !'],
+      location: '17h15 · Sortie sous la pluie',
+      intro: ['Super, une grosse averse ! Tiens, partage mon parapluie… je ne veux juste pas que tu tombes malade dès le premier jour !'],
       choices: [
-        { text: 'Pencher le parapluie surtout sur elle.', reaction: 'H-Hé, ton épaule est trempée ! ...Idiot.' },
-        { text: 'Sauter droit dans une flaque.', reaction: 'Gah, mes bottes — haha, ok, arrête !' },
-        { text: 'Prédire l’éclaircie dans trois minutes.', reaction: 'Attends... il ne pleut plus ?! T’es sorcier ?' },
-        { text: 'Sourire doucement et filer dans la brume.', reaction: 'A-Attends, ne disparais pas de façon dramatique !' }
+        { text: 'Pencher le parapluie surtout de son côté.', reaction: 'H-Hé, tu vas être trempé ! …Vraiment n’importe quoi.' },
+        { text: 'Rire et courir ensemble sous la pluie jusqu’au préau.', reaction: 'Mes chaussures ! …Haha, tu es vraiment impossible !' },
+        { text: 'Regarder la météo : « Ça s’arrête dans cinq minutes. »', reaction: 'Ah bien vu… attendons un peu à l’abri alors.' },
+        { text: 'Sourire doucement et profiter du calme de la pluie avec elle.', reaction: '…Finalement, regarder tomber la pluie, c’est pas mal.' }
       ]
     },
     13: {
-      location: 'Balcon du Clocher',
-      intro: ['Un fantôme d’éclipse a bloqué les rouages du clocher. Une seule Clé Stellaire. Ton plan ?'],
+      location: '18h15 · Coulisses',
+      intro: ['La pluie est passée et le public attend… mais la sono vient de lâcher juste avant l’ouverture ! Quel est ton réflexe ?'],
       choices: [
-        { text: 'Poser un leurre et frapper pile à temps.', reaction: 'Piège propre. Les rouages tournent à nouveau.' },
-        { text: 'Attendre en silence pour un coup unique.', reaction: 'Zéro geste inutile. Sang-froid exemplaire.' },
-        { text: 'Apprivoiser doucement le fantôme solitaire.', reaction: 'Il s’est blotti sur ta manche... fascinant.' },
-        { text: 'Courir sur les poutres pour faire diversion.', reaction: 'Téméraire — mais un travail d’équipe efficace.' }
+        { text: 'Vérifier les câbles un par un et brancher l’ampli de secours.', reaction: 'Câble repéré en vingt secondes. Problème réglé.' },
+        { text: 'Prendre un mégaphone et amuser la foule pendant la réparation.', reaction: 'Ils croient que ça fait partie du show. Bien joué.' },
+        { text: 'Calmer l’équipe technique qui panique pour qu’elle se concentre.', reaction: 'Grâce à toi ils ont retrouvé leurs moyens tout de suite.' },
+        { text: 'Vérifier discrètement le disjoncteur auquel personne n’a pensé.', reaction: 'Un clic et la musique repart. Propre et discret.' }
       ]
     },
     14: {
-      location: 'Pont des Lanternes',
-      intro: ['Les cloches sonnent et tout le monde fête ça ! On te trouve où pendant la soirée ?'],
+      location: '19h30 · Fête d’accueil',
+      intro: ['La fête est un carton plein et tout le monde s’amuse ! Où est-ce qu’on te retrouve pendant la soirée ?'],
       choices: [
-        { text: 'En plein milieu de la piste de danse.', reaction: 'Pur rayon de soleil ! Tout le monde gravite autour de toi.' },
-        { text: 'À veiller à ce que personne reste seul.', reaction: 'Le cœur le plus chaleureux d’Astralveil, vraiment.' },
-        { text: 'À regarder les feux depuis le toit.', reaction: 'Paisible, étoilé et délicieusement insaisissable.' },
-        { text: 'À gérer le stand de snacks sans stress.', reaction: 'Organisé ET attentionné — on s’effondrerait sans toi !' }
+        { text: 'Au milieu de la musique et des animations.', reaction: 'Une vraie boule d’énergie — tout le monde te suit !' },
+        { text: 'À discuter avec les nouveaux un peu timides pour les intégrer.', reaction: 'Tu as vraiment le cœur sur la main.' },
+        { text: 'À filer un coup de main au stand pour que tout tourne bien.', reaction: 'Fiable et serviable — on ne saurait pas faire sans toi !' },
+        { text: 'Sur un balcon calme à admirer les lanternes.', reaction: 'Paisible, posé et bien dans ton élément.' }
       ]
     },
     15: {
-      location: 'Salle des Miroirs',
-      intro: ['Dernière question avant que le Miroir Astral scelle ta carte : que veux-tu qu’on retienne de toi ?'],
+      location: '21h00 · Feu d’artifice sur le toit',
+      intro: ['Quelle première journée ! Pendant que le feu d’artifice éclaire le ciel, qu’est-ce que tu veux qu’on retienne de toi cette année ?'],
       choices: [
-        { text: 'Que je trouve toujours le coup gagnant.', reaction: 'Aiguisé jusqu’à la dernière image. Prêt pour ta carte ?' },
-        { text: 'Que je transforme chaque nuit en folie.', reaction: 'Énergie inoubliable ! Ta carte se scelle maintenant !' },
-        { text: 'Que je n’abandonne jamais les miens.', reaction: 'Un cœur en or. Le miroir s’illumine pour toi !' },
-        { text: 'Que je laisse un mystère fascinant.', reaction: 'Énigmatique jusqu’au générique. Voici ton KimiType !' }
+        { text: 'Que je garde la tête froide et trouve toujours la bonne solution.', reaction: 'Posé et brillant. Prêt à découvrir ton KimiType ?' },
+        { text: 'Qu’avec moi, chaque journée devient un super souvenir.', reaction: 'Une énergie inoubliable ! Voici ton résultat !' },
+        { text: 'Que mes amis peuvent toujours compter sur moi.', reaction: 'Le meilleur allié qu’on puisse rêver. Découvre ta carte !' },
+        { text: 'Une petite part de mystère… à eux de me découvrir peu à peu.', reaction: 'Intriguant jusqu’au bout. Voici ton KimiType !' }
       ]
     }
   };

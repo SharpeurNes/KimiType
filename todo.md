@@ -40,3 +40,9 @@
 - [x] Add distinct color palette per choice + click impact burst/particles/aura flash + tap-anywhere dialogue advance in `js/vn-engine.js`, `js/main.js`, and `styles.css`
 - [x] Redesign Result Reveal (`index.html`, `styles.css`, `js/result-card.js`) to put the Archetype front-and-center with holographic sweep, archetype-colored celebration burst, and cleaner secondary stats/affinity hierarchy
 - [x] Verify tap-anywhere advance, choice impact animations, Hero Result Reveal, and localized PNG export
+
+## Phase 5: Realistic Cohesive Story Arc & Natural French Rewrite
+- [x] Rewrite `data/story.js` into a continuous, realistic 1-day transfer student story (8:15 AM arrival to 9:00 PM fireworks) with logical, relatable situations
+- [x] Rewrite `data/i18n.js` in truly natural, idiomatic French (story, choices, reactions, UI labels, and all 8 archetypes)
+- [x] Update `index.html` & `js/character-svg.js` character roles and title hook to match the realistic academy story
+- [x] Verify 100% EN/FR parity, conciseness, and balanced reachability across all 8 archetypes

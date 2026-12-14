@@ -1,7 +1,8 @@
 /* ==========================================================================
-   KimiType — 15 Snappy Multi-Character Visual Novel Scenes
-   Cast: sora (Guide), milo (Smug Blond Brat), akane (Tsundere),
-         yuki (Kuudere Mage), hana (Warm Onee-san)
+   KimiType — 15-Scene Cohesive Story Arc: "First Day at Astralveil Academy"
+   A realistic, continuous anime school-day story (8:15 AM to 9:00 PM)
+   Cast: sora (Guide), milo (Smug Rival), akane (Tsundere Prefect),
+         yuki (Calm Strategist), hana (Warm Event Organizer)
    ========================================================================== */
 
 window.KimiType = window.KimiType || {};
@@ -10,510 +11,510 @@ window.KimiType.STORY = [
   {
     id: 1,
     character: 'sora',
-    location: 'Starlit Courtyard',
+    location: '8:15 AM · Front Gate',
     mood: 'twilight',
     intro: [
       {
-        expression: 'surprised',
-        text: 'Whoa, you woke up under the midnight lanterns—and your transfer scroll is blank! What is your first move?'
+        expression: 'happy',
+        text: 'Welcome to Astralveil Academy! I’m Sora—I’ll show you around for your first day. How are you feeling?'
       }
     ],
     choices: [
       {
-        text: 'Scan the exits and check the rules.',
+        text: 'Check the campus map and schedule first.',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Straight into detective mode? Sharp instincts.' }
+        reaction: { expression: 'serious', text: 'Already planning your route? You like staying ahead.' }
       },
       {
-        text: 'Claim the coolest dorm immediately.',
+        text: 'Ready to make this the best day ever!',
         weights: { chaos: 3, empathy: 1 },
-        reaction: { expression: 'happy', text: 'Haha, bold move thirty seconds after waking up!' }
+        reaction: { expression: 'happy', text: 'Love that energy! Today is going to be fun.' }
       },
       {
-        text: 'Ask if she is okay first.',
+        text: 'Thank her warmly for taking the time.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'Aww, checking on me first? Already my favorite transfer.' }
+        reaction: { expression: 'happy', text: 'You’re so polite—glad I volunteered to guide you!' }
       },
       {
-        text: 'Stare at the moon in silence.',
+        text: 'Just nod quietly and take in the view.',
         weights: { mystery: 3, composure: 1 },
-        reaction: { expression: 'surprised', text: 'Total main-character silence... okay, chills.' }
+        reaction: { expression: 'teasing', text: 'The quiet mysterious type, huh? Let’s go!' }
       }
     ]
   },
   {
     id: 2,
     character: 'milo',
-    location: 'Academy Gate',
+    location: '8:30 AM · Main Hallway',
     mood: 'twilight',
     intro: [
       {
         expression: 'teasing',
-        text: 'Heh, lost already, rookie? Bet you won’t survive a single week in my academy.'
+        text: 'So you’re the new transfer? Good luck—most rookies fold in their first week here.'
       }
     ],
     choices: [
       {
-        text: 'Smirk back and double his bet.',
+        text: 'Smirk back: "Guess I’ll beat your record then."',
         weights: { chaos: 3, strategy: 2 },
-        reaction: { expression: 'surprised', text: 'Tch—got some nerve, huh? I like it!' }
+        reaction: { expression: 'surprised', text: 'Whoa, bold talk already! We’ll see about that.' }
       },
       {
-        text: 'Point out his crooked tie calmly.',
+        text: 'Calmly point out his crooked tie.',
         weights: { composure: 3, strategy: 2 },
-        reaction: { expression: 'serious', text: 'W-What?! My tie is pure style, shut up!' }
+        reaction: { expression: 'serious', text: 'H-Hey! That’s called style, mind your business!' }
       },
       {
-        text: 'Smile and ask for his name.',
+        text: 'Smile and ask for his name anyway.',
         weights: { empathy: 3, composure: 1 },
-        reaction: { expression: 'surprised', text: 'Huh? You’re not even mad? Weirdo...' }
+        reaction: { expression: 'surprised', text: 'Not even annoyed? ...I’m Milo. Whatever.' }
       },
       {
-        text: 'Walk right past without a word.',
+        text: 'Walk right past without saying a word.',
         weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Hey! Don’t ignore me, you cryptic menace!' }
+        reaction: { expression: 'serious', text: 'Hey, don’t just ignore me like that!' }
       }
     ]
   },
   {
     id: 3,
     character: 'akane',
-    location: 'Main Hallway',
+    location: '8:45 AM · Classroom Door',
     mood: 'guildhall',
     intro: [
       {
         expression: 'serious',
-        text: 'H-Hey! You’re late for orientation—n-not that I waited for you or anything!'
+        text: 'The bell’s about to ring! Hurry up—and don’t get weird ideas, I wasn’t waiting for you!'
       }
     ],
     choices: [
       {
-        text: 'Thank her sincerely for waiting.',
+        text: 'Thank her gently for holding the door.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'surprised', text: 'I-I literally just said I wasn’t waiting! Baka!' }
+        reaction: { expression: 'surprised', text: 'I-I just happened to stand here! Get inside!' }
       },
       {
-        text: 'Tease her about blushing.',
+        text: 'Tease her about looking nervous.',
         weights: { chaos: 3, strategy: 1 },
-        reaction: { expression: 'serious', text: 'It’s just warm in here! Move it!' }
+        reaction: { expression: 'serious', text: 'I’m not nervous, I’m the class rep! Move!' }
       },
       {
-        text: 'Show her a faster shortcut.',
+        text: 'Reassure her: "Still two minutes left."',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'neutral', text: 'Hmph... okay, that actually saves five minutes.' }
+        reaction: { expression: 'neutral', text: 'Hmph... fine. At least you watch the clock.' }
       },
       {
-        text: 'Hand her a mystery hall pass.',
-        weights: { mystery: 3, strategy: 1 },
-        reaction: { expression: 'surprised', text: 'Wait—where did you even get a gold pass?!' }
+        text: 'Slip smoothly into the back window seat.',
+        weights: { mystery: 3, composure: 2 },
+        reaction: { expression: 'surprised', text: 'Wait—how did you even cross the room that fast?' }
       }
     ]
   },
   {
     id: 4,
     character: 'hana',
-    location: 'Neon Guild Hall',
-    mood: 'guildhall',
+    location: '10:00 AM · Classroom',
+    mood: 'conservatory',
     intro: [
       {
         expression: 'surprised',
-        text: 'Oh no! A rogue cauldron is flooding the hall with glitter foam—quick, what do we do?'
+        text: 'Surprise group project! Everyone in our group is too shy to start—what role do you take?'
       }
     ],
     choices: [
       {
-        text: 'Shut the valve cleanly.',
+        text: 'Split the tasks clearly so everyone finishes fast.',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'So calm and precise! Not even a smudge on your cuffs.' }
+        reaction: { expression: 'happy', text: 'So organized! Everyone relaxed right away.' }
       },
       {
-        text: 'Surf the foam on a broom.',
+        text: 'Pitch a wild, creative idea to break the ice.',
         weights: { chaos: 3, empathy: 2 },
-        reaction: { expression: 'happy', text: 'Haha, somehow everyone stopped panicking and started cheering!' }
+        reaction: { expression: 'happy', text: 'Haha, now everybody’s laughing and tossing in ideas!' }
       },
       {
-        text: 'Shield the nervous freshmen.',
+        text: 'Ask the quietest teammate what they think first.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'You’re a natural guardian—they already adore you.' }
+        reaction: { expression: 'happy', text: 'That was so thoughtful—they really lit up!' }
       },
       {
-        text: 'Slip quietly into the shadows.',
-        weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'teasing', text: 'Gone without a trace! Zero drama, I respect it.' }
+        text: 'Handle the research solo and drop clean notes.',
+        weights: { mystery: 3, strategy: 2 },
+        reaction: { expression: 'teasing', text: 'Quiet work, top-tier results. Impressive!' }
       }
     ]
   },
   {
     id: 5,
-    character: 'yuki',
-    location: 'Moonlit Library',
-    mood: 'library',
+    character: 'milo',
+    location: '10:45 AM · Courtyard Break',
+    mood: 'twilight',
     intro: [
       {
-        expression: 'neutral',
-        text: 'This vault only opens if you trade the stone gargoyle a secret. Your turn.'
+        expression: 'teasing',
+        text: 'Hey newbie, let’s make break interesting. Quick trivia race—loser pays for lunch!'
       }
     ],
     choices: [
       {
-        text: 'Find a loophole in its oath.',
-        weights: { strategy: 3, mystery: 2 },
-        reaction: { expression: 'surprised', text: 'Efficient. You outsmarted a four-hundred-year-old spell.' }
-      },
-      {
-        text: 'Invent a wild cat conspiracy.',
+        text: 'Accept immediately and raise the stakes.',
         weights: { chaos: 3, strategy: 2 },
-        reaction: { expression: 'teasing', text: '...It believed you. Remarkably chaotic.' }
+        reaction: { expression: 'happy', text: 'Now you’re speaking my language! Game on!' }
       },
       {
-        text: 'Share an honest wish for friends.',
-        weights: { empathy: 3, mystery: 2 },
-        reaction: { expression: 'happy', text: 'Rare sincerity. Even stone softens for that.' }
+        text: 'Check the rules first, then beat him cleanly.',
+        weights: { strategy: 3, composure: 2 },
+        reaction: { expression: 'surprised', text: 'Wait—you actually read the fine print?! Unfair!' }
       },
       {
-        text: 'Out-stare it in total silence.',
+        text: 'Laugh and offer to split lunch anyway.',
+        weights: { empathy: 3, composure: 2 },
+        reaction: { expression: 'neutral', text: 'Tch... fine. Hard to stay rivals with you.' }
+      },
+      {
+        text: 'Give one deadpan answer and walk away.',
         weights: { composure: 3, mystery: 2 },
-        reaction: { expression: 'serious', text: 'Ten seconds of deadpan silence. It folded. Impressive.' }
+        reaction: { expression: 'serious', text: 'Hey! You can’t just win and leave!' }
       }
     ]
   },
   {
     id: 6,
-    character: 'milo',
-    location: 'Twilight Cafeteria',
+    character: 'sora',
+    location: '12:15 PM · Cafeteria',
     mood: 'guildhall',
     intro: [
       {
-        expression: 'teasing',
-        text: 'One gulp of this glowing Mystery Elixir and lunch is on me all month. Too scared?'
+        expression: 'happy',
+        text: 'Lunchtime! Three tables have a spare seat—who are you sitting with today?'
       }
     ],
     choices: [
       {
-        text: 'Down it instantly. No hesitation.',
-        weights: { chaos: 3, empathy: 1 },
-        reaction: { expression: 'surprised', text: 'Wait—your hair is glowing?! Fine, I’ll pay!' }
+        text: 'The chess club debating their next tournament.',
+        weights: { strategy: 3, composure: 2 },
+        reaction: { expression: 'serious', text: 'They’re already asking you for a rematch!' }
       },
       {
-        text: 'Swap cups when he blinks.',
-        weights: { strategy: 3, chaos: 2 },
-        reaction: { expression: 'surprised', text: 'Pffft—why does MINE taste like electric limes?!' }
+        text: 'The loud festival crew cracking jokes.',
+        weights: { chaos: 3, empathy: 2 },
+        reaction: { expression: 'happy', text: 'Instant vibe match—you fit right in!' }
       },
       {
-        text: 'Decline and buy him soda instead.',
-        weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'neutral', text: 'Hmph... fine. Melon soda isn’t bad, I guess.' }
+        text: 'The quiet student eating alone by the window.',
+        weights: { empathy: 3, mystery: 2 },
+        reaction: { expression: 'happy', text: 'Look how happy they are to have company.' }
       },
       {
-        text: 'Sip black coffee and stare.',
-        weights: { composure: 3, mystery: 2 },
-        reaction: { expression: 'serious', text: 'Ugh, stop acting cooler than me!' }
+        text: 'Grab a coffee and head up to the quiet terrace.',
+        weights: { mystery: 3, composure: 2 },
+        reaction: { expression: 'teasing', text: 'Peace, quiet, and a good view—very you.' }
       }
     ]
   },
   {
     id: 7,
-    character: 'akane',
-    location: 'Starlit Rooftop',
-    mood: 'rooftop',
+    character: 'yuki',
+    location: '12:45 PM · Library',
+    mood: 'library',
     intro: [
       {
-        expression: 'serious',
-        text: 'Milo’s squad challenged our club to a mock match! Help me plan—not because I need you!'
+        expression: 'neutral',
+        text: 'Someone knocked over an entire cart of books right before the librarian comes back. What do you do?'
       }
     ],
     choices: [
       {
-        text: 'Draw a counter-strategy right now.',
-        weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'Whoa... this blueprint is actually brilliant!' }
+        text: 'Sort them by call number so it’s done twice as fast.',
+        weights: { strategy: 3, mystery: 2 },
+        reaction: { expression: 'surprised', text: 'Efficient. Finished with two minutes to spare.' }
       },
       {
-        text: 'Suggest a surprise confetti ambush.',
-        weights: { chaos: 3, strategy: 1 },
-        reaction: { expression: 'surprised', text: 'That’s ridiculous—wait, Milo WOULD hate glitter...' }
+        text: 'Turn reshelving into a speed-run challenge.',
+        weights: { chaos: 3, empathy: 1 },
+        reaction: { expression: 'teasing', text: 'Chaotic method... yet surprisingly effective.' }
       },
       {
-        text: 'Patch her scraped knuckle first.',
-        weights: { empathy: 3, strategy: 1 },
-        reaction: { expression: 'surprised', text: 'D-Don’t just bandage my hand like that! ...Thanks.' }
+        text: 'Help Yuki quietly without making a fuss.',
+        weights: { empathy: 3, composure: 2 },
+        reaction: { expression: 'happy', text: '...Thank you. Most people just walk away.' }
       },
       {
-        text: 'Promise to handle Milo solo.',
-        weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Don’t go lone-wolf on me! ...Fine, just win.' }
+        text: 'Hand her the top book and slip out calmly.',
+        weights: { composure: 3, mystery: 2 },
+        reaction: { expression: 'neutral', text: 'Short, calm, zero small talk. I respect that.' }
       }
     ]
   },
   {
     id: 8,
-    character: 'hana',
-    location: 'Arcane Conservatory',
-    mood: 'conservatory',
+    character: 'akane',
+    location: '2:00 PM · Club Corridor',
+    mood: 'guildhall',
     intro: [
       {
-        expression: 'surprised',
-        text: 'A first-year accidentally turned the Headmaster’s koi fish into a disco ball before inspection!'
+        expression: 'serious',
+        text: 'Ow—scraped my hand on these festival boxes. Don’t stare, I can carry them myself!'
       }
     ],
     choices: [
       {
-        text: 'Calm the kid and undo the spell.',
+        text: 'Quietly take the heaviest box and hand her a bandage.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'So gentle and steady—crisis solved with a smile!' }
+        reaction: { expression: 'surprised', text: 'H-Hey! ...Fine. Thanks for the bandage.' }
       },
       {
-        text: 'Rewrite two runes on the spot.',
-        weights: { strategy: 3, mystery: 2 },
-        reaction: { expression: 'surprised', text: 'You debugged live magic in ten seconds?!' }
+        text: 'Grab a rolling cart from down the hall.',
+        weights: { strategy: 3, composure: 2 },
+        reaction: { expression: 'neutral', text: 'Oh... why didn’t I think of that first?' }
       },
       {
-        text: 'Pitch it as an "Art Exhibition."',
-        weights: { chaos: 3, strategy: 2 },
-        reaction: { expression: 'teasing', text: 'No way—the Headmaster actually applauded!' }
+        text: 'Stack them playfully to make her laugh.',
+        weights: { chaos: 3, empathy: 2 },
+        reaction: { expression: 'happy', text: 'Watch out, you idiot—haha, okay, thanks!' }
       },
       {
-        text: 'Drop a glowing pearl in quietly.',
-        weights: { mystery: 3, empathy: 2 },
-        reaction: { expression: 'surprised', text: 'Wait—how did you even have an antique moon-pearl?!' }
+        text: 'Carry half ahead silently without arguing.',
+        weights: { mystery: 3, composure: 2 },
+        reaction: { expression: 'surprised', text: 'Wait up! You don’t have to act so cool about it...' }
       }
     ]
   },
   {
     id: 9,
-    character: 'yuki',
-    location: 'Astral Observatory',
-    mood: 'rooftop',
+    character: 'hana',
+    location: '3:00 PM · Prep Room',
+    mood: 'conservatory',
     intro: [
       {
-        expression: 'neutral',
-        text: 'Two rival guilds both claim this star compass. Only you can decide who keeps it.'
+        expression: 'surprised',
+        text: 'Disaster! Paint just spilled across our welcome festival banner—two hours before opening!'
       }
     ],
     choices: [
       {
-        text: 'Draft a shared schedule for both.',
-        weights: { strategy: 3, empathy: 2 },
-        reaction: { expression: 'neutral', text: 'Balanced and logical. Both sides accepted.' }
+        text: 'Turn the splash into a starry galaxy design.',
+        weights: { chaos: 3, strategy: 2 },
+        reaction: { expression: 'happy', text: 'Genius! It looks ten times cooler than before!' }
       },
       {
-        text: 'Flip a coin dramatically.',
-        weights: { chaos: 3, composure: 1 },
-        reaction: { expression: 'surprised', text: 'Chaotic... yet oddly, nobody argued with fate.' }
+        text: 'Blot the paint, cut a clean patch, and repaint fast.',
+        weights: { strategy: 3, composure: 2 },
+        reaction: { expression: 'happy', text: 'Crisis averted—you stayed completely calm!' }
       },
       {
-        text: 'Give it to the smaller guild.',
-        weights: { empathy: 3, mystery: 1 },
-        reaction: { expression: 'happy', text: 'A kind verdict. They needed it most.' }
+        text: 'Comfort the student who spilled it first.',
+        weights: { empathy: 3, composure: 2 },
+        reaction: { expression: 'happy', text: 'You stopped their tears before touching the brush.' }
       },
       {
-        text: 'Keep it yourself until dawn.',
-        weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'teasing', text: 'Cold, decisive, and intriguing.' }
+        text: 'Quietly fetch a spare cloth and start over cleanly.',
+        weights: { mystery: 3, empathy: 1 },
+        reaction: { expression: 'surprised', text: 'No panic, no blame—just pure calm focus.' }
       }
     ]
   },
   {
     id: 10,
-    character: 'sora',
-    location: 'Midnight Lounge',
-    mood: 'twilight',
+    character: 'milo',
+    location: '3:45 PM · School Gym',
+    mood: 'rooftop',
     intro: [
       {
-        expression: 'happy',
-        text: 'Free hour! No quests, no bells—how are you spending midnight break?'
+        expression: 'teasing',
+        text: 'Prep’s almost done—time for a quick table tennis match! Ready to lose in front of everyone?'
       }
     ],
     choices: [
       {
-        text: 'Beat the Strategy Club at shogi.',
+        text: 'Read his spin and win with calm precision.',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Merciless even on break. Respect.' }
+        reaction: { expression: 'surprised', text: 'No way—you read every serve! Rematch tomorrow!' }
       },
       {
-        text: 'Host an illegal rooftop karaoke.',
-        weights: { chaos: 3, empathy: 2 },
-        reaction: { expression: 'happy', text: 'Count me in! Save me a duet!' }
+        text: 'Go for flashy trick shots to hype the crowd.',
+        weights: { chaos: 3, strategy: 2 },
+        reaction: { expression: 'serious', text: 'Stop showing off, you’re stealing my crowd!' }
       },
       {
-        text: 'Chat quietly with a shy freshman.',
-        weights: { empathy: 3, mystery: 2 },
-        reaction: { expression: 'happy', text: 'You make everyone feel seen without even trying.' }
+        text: 'Keep the rally fun and compliment his serve.',
+        weights: { empathy: 3, chaos: 1 },
+        reaction: { expression: 'happy', text: 'Heh, not bad, rookie! That was actually fun.' }
       },
       {
-        text: 'Read forgotten lore alone.',
-        weights: { mystery: 3, strategy: 2 },
-        reaction: { expression: 'teasing', text: 'Mysterious night-owl energy—very on brand.' }
+        text: 'Play deadpan, win one point, and drop the paddle.',
+        weights: { composure: 3, mystery: 2 },
+        reaction: { expression: 'serious', text: 'Wait, that’s it?! Why does that look so cool?!' }
       }
     ]
   },
   {
     id: 11,
-    character: 'milo',
-    location: 'Dueling Courtyard',
-    mood: 'clocktower',
+    character: 'yuki',
+    location: '4:30 PM · Council Room',
+    mood: 'library',
     intro: [
       {
-        expression: 'teasing',
-        text: 'Catch! One quick wooden-sword duel in front of everyone—ready to eat dust?'
+        expression: 'neutral',
+        text: 'Two clubs both booked the main stage at 7 PM. You’re the neutral voice—how do you settle it?'
       }
     ],
     choices: [
       {
-        text: 'Challenge him to rock-paper-scissors.',
+        text: 'Propose a split slot with a smooth transition.',
+        weights: { strategy: 3, empathy: 2 },
+        reaction: { expression: 'neutral', text: 'Fair and practical. Both sides agreed instantly.' }
+      },
+      {
+        text: 'Suggest they team up for a wild mashup show.',
         weights: { chaos: 3, empathy: 2 },
-        reaction: { expression: 'surprised', text: 'W-Wait why am I sweating over rock-paper-scissors?!' }
+        reaction: { expression: 'surprised', text: 'Unexpected... yet both clubs look excited.' }
       },
       {
-        text: 'Disarm him in one clean move.',
-        weights: { composure: 3, strategy: 2 },
-        reaction: { expression: 'surprised', text: 'Whoa—my sword?! Okay, rematch tomorrow!' }
+        text: 'Give the slot to the smaller club that rarely gets it.',
+        weights: { empathy: 3, mystery: 1 },
+        reaction: { expression: 'happy', text: 'Kind verdict. They genuinely needed the chance.' }
       },
       {
-        text: 'Dodge playfully and bow to the crowd.',
-        weights: { chaos: 3, strategy: 2 },
-        reaction: { expression: 'serious', text: 'Stop stealing my spotlight, show-off!' }
-      },
-      {
-        text: 'Refuse softly: "Not worth the draw."',
-        weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Gah! Why does that sound so cool?!' }
+        text: 'Settle it in ten seconds with a clean coin toss.',
+        weights: { composure: 3, mystery: 2 },
+        reaction: { expression: 'teasing', text: 'Zero drama, instant resolution.' }
       }
     ]
   },
   {
     id: 12,
     character: 'akane',
-    location: 'Rainy Balcony',
+    location: '5:15 PM · Rainy Entrance',
     mood: 'conservatory',
     intro: [
       {
         expression: 'surprised',
-        text: 'I-It’s pouring! Share my umbrella—I just don’t want you catching a cold and ruining my shift!'
+        text: 'Great, a sudden downpour! Share my umbrella—I just don’t want you catching a cold on day one!'
       }
     ],
     choices: [
       {
-        text: 'Tilt the umbrella more over her.',
+        text: 'Tilt the umbrella mostly over her shoulder.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'surprised', text: 'H-Hey, your shoulder’s getting wet! ...Idiot.' }
+        reaction: { expression: 'surprised', text: 'H-Hey, you’re getting soaked! ...Idiot.' }
       },
       {
-        text: 'Splash straight through a puddle.',
+        text: 'Laugh and sprint through the rain together.',
         weights: { chaos: 3, empathy: 2 },
-        reaction: { expression: 'happy', text: 'Gah, you soaked my boots—haha, okay, stop!' }
+        reaction: { expression: 'happy', text: 'Wait, my shoes—haha, you’re impossible!' }
       },
       {
-        text: 'Predict the rain clears in 3 minutes.',
+        text: 'Check the radar: "It clears up in five minutes."',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'neutral', text: 'Wait... it actually stopped?! Are you a wizard?' }
+        reaction: { expression: 'neutral', text: 'Oh... good call. Let’s wait under the awning.' }
       },
       {
-        text: 'Smile faintly and walk into the mist.',
-        weights: { mystery: 3, empathy: 1 },
-        reaction: { expression: 'surprised', text: 'W-Wait, don’t just disappear dramatically!' }
+        text: 'Smile faintly and enjoy the quiet rain with her.',
+        weights: { mystery: 3, empathy: 2 },
+        reaction: { expression: 'happy', text: '...Okay, watching the rain isn’t so bad.' }
       }
     ]
   },
   {
     id: 13,
     character: 'yuki',
-    location: 'Clocktower Balcony',
+    location: '6:15 PM · Backstage',
     mood: 'clocktower',
     intro: [
       {
         expression: 'serious',
-        text: 'An eclipse phantom jammed the clocktower gears. One Starlight Key left. Call the play.'
+        text: 'The rain stopped, the crowd is ready... and the sound system just died right before opening. Your move?'
       }
     ],
     choices: [
       {
-        text: 'Set a decoy trap and strike.',
-        weights: { strategy: 3, chaos: 2 },
-        reaction: { expression: 'happy', text: 'Clean trap. The gears are moving again.' }
+        text: 'Trace the cables methodically and swap the backup amp.',
+        weights: { strategy: 3, composure: 2 },
+        reaction: { expression: 'happy', text: 'Found the loose cable in twenty seconds. Clean fix.' }
       },
       {
-        text: 'Time one single strike in silence.',
-        weights: { composure: 3, mystery: 2 },
-        reaction: { expression: 'serious', text: 'Zero wasted motion. Textbook composure.' }
+        text: 'Grab a megaphone and hype the crowd while they fix it.',
+        weights: { chaos: 3, empathy: 2 },
+        reaction: { expression: 'surprised', text: 'They think it’s part of the show. Brilliant stall.' }
       },
       {
-        text: 'Coax the lonely phantom gently.',
-        weights: { empathy: 3, mystery: 2 },
-        reaction: { expression: 'surprised', text: 'It curled up on your sleeve... fascinating.' }
+        text: 'Reassure the panicked tech crew so they can focus.',
+        weights: { empathy: 3, composure: 2 },
+        reaction: { expression: 'happy', text: 'Steady leadership—they fixed it right away.' }
       },
       {
-        text: 'Sprint the rafters as bait for Yuki.',
-        weights: { empathy: 2, chaos: 2, strategy: 2 },
-        reaction: { expression: 'happy', text: 'Reckless—yet effective teamwork.' }
+        text: 'Quietly flip the hidden breaker nobody checked.',
+        weights: { mystery: 3, strategy: 2 },
+        reaction: { expression: 'teasing', text: 'One click, problem solved. Classic.' }
       }
     ]
   },
   {
     id: 14,
     character: 'hana',
-    location: 'Lantern Bridge',
-    mood: 'twilight',
+    location: '7:30 PM · Welcome Festival',
+    mood: 'guildhall',
     intro: [
       {
         expression: 'happy',
-        text: 'The bells are ringing and everyone’s celebrating! Where will I find you at the afterparty?'
+        text: 'The festival is packed and everyone’s having a blast! Where can I find you tonight?'
       }
     ],
     choices: [
       {
-        text: 'Right in the middle of the dance floor.',
+        text: 'Right in the middle of the music and games.',
         weights: { chaos: 3, empathy: 2 },
-        reaction: { expression: 'happy', text: 'Pure sunshine! Everyone orbits around you.' }
+        reaction: { expression: 'happy', text: 'Pure energy—everyone naturally gathers around you!' }
       },
       {
-        text: 'Making sure nobody sits alone.',
+        text: 'Checking that shy newcomers feel welcome.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'The warmest heart at Astralveil, truly.' }
+        reaction: { expression: 'happy', text: 'You’ve got the warmest heart at this school.' }
       },
       {
-        text: 'Watching the fireworks from the roof.',
-        weights: { mystery: 3, composure: 2 },
-        reaction: { expression: 'teasing', text: 'Peaceful, starry, and delightfully elusive.' }
-      },
-      {
-        text: 'Running the festival snack stall smoothly.',
+        text: 'Helping keep the snack stand running smoothly.',
         weights: { strategy: 3, empathy: 2 },
-        reaction: { expression: 'happy', text: 'Organized AND caring—we’d collapse without you!' }
+        reaction: { expression: 'happy', text: 'Organized AND helpful—we’d be lost without you!' }
+      },
+      {
+        text: 'Watching the lantern lights from a quiet balcony.',
+        weights: { mystery: 3, composure: 2 },
+        reaction: { expression: 'teasing', text: 'Peaceful, starry, and right in your element.' }
       }
     ]
   },
   {
     id: 15,
     character: 'sora',
-    location: 'Hall of Mirrors',
+    location: '9:00 PM · Rooftop Fireworks',
     mood: 'verdict',
     intro: [
       {
         expression: 'happy',
-        text: 'Final question before the Astral Mirror seals your card: what do you want to be remembered for?'
+        text: 'What a first day! As the fireworks light up the sky, what do you want people to remember about you?'
       }
     ],
     choices: [
       {
-        text: 'Always finding the winning move.',
+        text: 'That I stay calm and always find the smart way out.',
         weights: { strategy: 3, composure: 2 },
-        reaction: { expression: 'serious', text: 'Sharp to the very last frame. Ready for your card?' }
+        reaction: { expression: 'serious', text: 'Sharp and dependable. Ready for your KimiType?' }
       },
       {
-        text: 'Turning every night into chaos & laughs.',
+        text: 'That every day around me turns into a great story.',
         weights: { chaos: 3, empathy: 1, strategy: 1 },
-        reaction: { expression: 'happy', text: 'Unforgettable energy! Sealing your card now!' }
+        reaction: { expression: 'happy', text: 'Unforgettable vibes! Let’s reveal your card!' }
       },
       {
-        text: 'Never leaving anyone behind.',
+        text: 'That my friends can always count on me.',
         weights: { empathy: 3, composure: 2 },
-        reaction: { expression: 'happy', text: 'A golden heart. The mirror is glowing for you!' }
+        reaction: { expression: 'happy', text: 'The best kind of ally. Here’s your KimiType!' }
       },
       {
-        text: 'Leaving behind a quiet mystery.',
+        text: 'A little mystery—let them figure me out over time.',
         weights: { mystery: 3, composure: 1, empathy: 1 },
-        reaction: { expression: 'teasing', text: 'Enigmatic till the credits roll. Behold your KimiType!' }
+        reaction: { expression: 'teasing', text: 'Intriguing till the very end. Behold your card!' }
       }
     ]
   }

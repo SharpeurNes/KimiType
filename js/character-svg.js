@@ -20,7 +20,7 @@ window.KimiType.CharacterSVG = (function () {
     sora: {
       id: 'sora',
       name: 'Sora',
-      role: 'Astralveil Archivist',
+      role: 'Student Guide',
       accent: '#ff6b9d',
       accentBg: 'rgba(255, 107, 157, 0.2)',
       aura: ['#a78bfa', '#5ce1e6'],
@@ -34,7 +34,7 @@ window.KimiType.CharacterSVG = (function () {
     milo: {
       id: 'milo',
       name: 'Milo',
-      role: 'Smug Honor Rival',
+      role: 'Smug Rival',
       accent: '#fbbf24',
       accentBg: 'rgba(251, 191, 36, 0.2)',
       aura: ['#fbbf24', '#f97316'],
@@ -48,7 +48,7 @@ window.KimiType.CharacterSVG = (function () {
     akane: {
       id: 'akane',
       name: 'Akane',
-      role: 'Tsundere Prefect',
+      role: 'Tsundere Class Rep',
       accent: '#fb7185',
       accentBg: 'rgba(251, 113, 133, 0.22)',
       aura: ['#fb7185', '#f43f5e'],
@@ -62,7 +62,7 @@ window.KimiType.CharacterSVG = (function () {
     yuki: {
       id: 'yuki',
       name: 'Yuki',
-      role: 'Kuudere Librarian',
+      role: 'Council Member',
       accent: '#5ce1e6',
       accentBg: 'rgba(92, 225, 230, 0.2)',
       aura: ['#5ce1e6', '#818cf8'],
@@ -76,7 +76,7 @@ window.KimiType.CharacterSVG = (function () {
     hana: {
       id: 'hana',
       name: 'Hana',
-      role: 'Conservatory Senpai',
+      role: 'Festival Organizer',
       accent: '#34d399',
       accentBg: 'rgba(52, 211, 153, 0.2)',
       aura: ['#34d399', '#fbbf24'],
