@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KimiType — A Visual Novel Personality &amp; Archetype Quiz</title>
+  <meta name="description" content="A stylish interactive Visual Novel personality quiz. Wake up at Astralveil Academy, survive eight playful dilemmas, and uncover your true anime archetype." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Layered Atmospheric Twilight Academy Backdrop -->
+  <div id="scene-backdrop" class="scene-backdrop" data-mood="twilight" aria-hidden="true">
+    <div class="sky-gradient"></div>
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="starfield"></div>
+    <div class="crescent-moon"></div>
+
+    <!-- Subtle Academy Silhouette Horizon -->
+    <svg class="academy-horizon" viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="spireGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#14112c" stop-opacity="0.92" />
+          <stop offset="100%" stop-color="#070815" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <!-- Distant hills & rooftops -->
+      <path d="M0,260 L90,225 L165,245 L240,185 L270,120 L282,65 L294,120 L320,185 L390,210 L465,195 L520,235 L640,220 L705,155 L720,90 L735,155 L805,215 L910,230 L995,180 L1035,130 L1048,75 L1061,130 L1100,180 L1175,215 L1265,190 L1335,230 L1440,205 L1440,320 L0,320 Z" fill="url(#spireGrad)" />
+      <!-- Glowing miniature academy windows -->
+      <g class="academy-windows" fill="#ffd166" opacity="0.55">
+        <rect x="278" y="148" width="4" height="8" rx="2" />
+        <rect x="286" y="148" width="4" height="8" rx="2" />
+        <rect x="278" y="168" width="4" height="8" rx="2" />
+        <rect x="716" y="170" width="4" height="9" rx="2" />
+        <rect x="724" y="170" width="4" height="9" rx="2" />
+        <rect x="1044" y="152" width="4" height="8" rx="2" />
+        <rect x="1052" y="152" width="4" height="8" rx="2" />
+        <rect x="1044" y="172" width="4" height="8" rx="2" />
+        <rect x="460" y="218" width="4" height="6" rx="1" fill="#5ce1e6" />
+        <rect x="470" y="218" width="4" height="6" rx="1" fill="#5ce1e6" />
+        <rect x="1260" y="214" width="4" height="6" rx="1" fill="#ff6b9d" />
+        <rect x="1270" y="214" width="4" height="6" rx="1" fill="#ff6b9d" />
+      </g>
+    </svg>
+
+    <div id="ambient-particles" class="ambient-particles"></div>
+    <div class="vignette-overlay"></div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="app" class="app-shell">
+
+    <!-- SCREEN 1: TITLE SCREEN -->
+    <main id="screen-title" class="screen screen-title is-active" aria-label="Title Screen">
+      <div class="title-card glass-panel">
+        <div class="title-eyebrow">
+          <span class="pulse-dot"></span>
+          <span>ASTRALVEIL ACADEMY // ROUTE 01</span>
+        </div>
+
+        <h1 class="brand-title">
+          <span class="brand-kimi">Kimi</span><span class="brand-type">Type</span>
+        </h1>
+        <p class="brand-subtitle">A Visual Novel Personality &amp; Archetype Quiz</p>
+
+        <div class="title-divider" aria-hidden="true">
+          <span></span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2L14.6 9.4L22 12L14.6 14.6L12 22L9.4 14.6L2 12L9.4 9.4L12 2Z" />
+          </svg>
+          <span></span>
+        </div>
+
+        <p class="title-hook">
+          Wake up at midnight inside <strong>Astralveil Academy</strong>. Meet five chaotic students,
+          survive <strong>15 quick dilemmas</strong>, and unlock your downloadable anime archetype card.
+        </p>
+
+        <div class="title-cta-wrap">
+          <button id="btn-start-route" class="btn btn-primary btn-glow" type="button">
+            <span>Start Route</span>
+            <svg class="btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path>
+            </svg>
+          </button>
+        </div>
+
+        <ul class="title-meta" aria-label="Quiz overview">
+          <li><strong>15</strong> Quick Scenes</li>
+          <li><strong>5</strong> Academy Cast</li>
+          <li><strong>8</strong> Anime Archetypes</li>
+        </ul>
+      </div>
+    </main>
+
+    <!-- SCREEN 2: VISUAL NOVEL INTERFACE -->
+    <section id="screen-vn" class="screen screen-vn" aria-label="Visual Novel Stage" aria-hidden="true">
+      <!-- Top HUD -->
+      <header class="vn-hud">
+        <div class="hud-left">
+          <span class="hud-brand">Kimi<span>Type</span></span>
+          <span class="hud-location" id="vn-location">Starlit Courtyard</span>
+        </div>
+
+        <div class="hud-right">
+          <div class="progress-wrap" aria-label="Quiz progress">
+            <span id="vn-progress-text" class="progress-label">Scene 1 / 15</span>
+            <div class="progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="15" aria-valuenow="1" id="vn-progress-bar">
+              <div id="vn-progress-fill" class="progress-fill" style="width: 6.67%"></div>
+            </div>
+          </div>
+          <button id="btn-hud-restart" class="btn-icon" type="button" title="Return to Title Screen" aria-label="Return to Title Screen">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Central Character Stage -->
+      <div class="vn-stage">
+        <div id="vn-character-stage" class="character-stage">
+          <div id="character-container" class="character-container" data-expression="neutral">
+            <!-- Populated by js/character-svg.js -->
+          </div>
+        </div>
+
+        <!-- Interactive Choice Overlay -->
+        <div id="vn-choices" class="vn-choices" role="group" aria-label="Story choices"></div>
+      </div>
+
+      <!-- Bottom Glassmorphic VN Dialogue Box -->
+      <div class="vn-dialogue-wrap">
+        <div id="vn-dialogue-box" class="vn-dialogue-box glass-panel" role="button" tabindex="0" aria-label="Dialogue box. Click or press Space to advance.">
+          <div class="dialogue-header">
+            <div id="vn-nameplate" class="nameplate">
+              <span class="nameplate-dot"></span>
+              <span id="vn-speaker-name">Sora</span>
+              <span id="vn-speaker-role" class="speaker-role">Astralveil Archivist</span>
+            </div>
+            <span id="vn-expression-badge" class="expression-badge">Composed</span>
+          </div>
+
+          <p id="vn-dialogue-text" class="dialogue-text"></p>
+
+          <div class="dialogue-footer">
+            <span class="dialogue-hint" id="vn-dialogue-hint">Click or press Space to continue</span>
+            <span id="vn-advance-indicator" class="advance-indicator" aria-hidden="true">▼</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULT REVEAL SCREEN -->
+    <section id="screen-result" class="screen screen-result" aria-label="KimiType Profile Card" aria-hidden="true">
+      <div class="result-container">
+        <header class="result-header">
+          <div class="verdict-pill">
+            <span class="pulse-dot"></span>
+            <span>DOSSIER SEALED // FINAL VERDICT</span>
+          </div>
+          <p id="result-verdict-quote" class="verdict-quote"></p>
+        </header>
+
+        <!-- 3D Hover Tilt KimiType Profile Card -->
+        <div id="result-card-wrapper" class="result-card-wrapper">
+          <article id="result-card" class="result-card glass-panel">
+            <div class="card-glare" aria-hidden="true"></div>
+            <div class="card-top-bar">
+              <span class="card-brand">KimiType Profile Card</span>
+              <span id="result-code" class="card-code">ARC-01</span>
+            </div>
+
+            <div class="card-grid">
+              <!-- Portrait Column -->
+              <div class="portrait-column">
+                <div id="result-portrait-frame" class="portrait-frame">
+                  <!-- Jikan Portrait or Built-In SVG Fallback rendered by js/result-card.js -->
+                </div>
+                <div class="portrait-meta">
+                  <span class="portrait-label">Iconic Resonance</span>
+                  <strong id="result-character-name" class="portrait-character">Loading...</strong>
+                  <span id="result-character-series" class="portrait-series"></span>
+                </div>
+              </div>
+
+              <!-- Archetype Details & Stats Column -->
+              <div class="details-column">
+                <div class="archetype-heading">
+                  <span id="result-badge" class="archetype-badge">Archivist Verdict</span>
+                  <h2 id="result-title" class="archetype-title">Archetype Title</h2>
+                  <p id="result-tagline" class="archetype-tagline"></p>
+                </div>
+
+                <p id="result-description" class="archetype-description"></p>
+
+                <!-- 5 Personality Axes Animated Bars -->
+                <div class="stats-section">
+                  <h3 class="section-mini-title">Soul Resonance Breakdown</h3>
+                  <div id="result-stats-list" class="stats-list">
+                    <!-- Populated by js/result-card.js -->
+                  </div>
+                </div>
+
+                <!-- Best Duo Match & Natural Nemesis -->
+                <div class="affinity-grid">
+                  <div class="affinity-card affinity-duo">
+                    <span class="affinity-label">✦ Best Duo Match</span>
+                    <strong id="result-duo-name" class="affinity-name"></strong>
+                    <p id="result-duo-note" class="affinity-note"></p>
+                  </div>
+                  <div class="affinity-card affinity-nemesis">
+                    <span class="affinity-label">⚡ Natural Nemesis</span>
+                    <strong id="result-nemesis-name" class="affinity-name"></strong>
+                    <p id="result-nemesis-note" class="affinity-note"></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="result-actions">
+          <button id="btn-download-card" class="btn btn-primary btn-glow" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            <span>Download Profile Card</span>
+          </button>
+
+          <button id="btn-play-again" class="btn btn-secondary" type="button">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+              <path d="M3 3v5h5"></path>
+            </svg>
+            <span>Play Again</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Modular Zero-Dependency Scripts -->
+  <script defer src="data/archetypes.js"></script>
+  <script defer src="data/story.js"></script>
+  <script defer src="js/character-svg.js"></script>
+  <script defer src="js/vn-engine.js"></script>
+  <script defer src="js/result-card.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
