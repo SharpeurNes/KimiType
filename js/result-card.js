@@ -129,6 +129,18 @@ window.KimiType.ResultCard = (function () {
     }
   }
 
+  function t(key) {
+    return window.KimiType.I18N ? window.KimiType.I18N.t(key) : '';
+  }
+
+  function locArch(arch) {
+    return window.KimiType.I18N ? window.KimiType.I18N.getLocalizedArchetype(arch) : arch;
+  }
+
+  function axisLabel(key) {
+    return window.KimiType.I18N ? window.KimiType.I18N.getAxisLabel(key) : key;
+  }
+
   function buildFallbackPortraitHTML(archetype) {
     const c1 = archetype.colors[0];
     const c2 = archetype.colors[1];
@@ -139,10 +151,12 @@ window.KimiType.ResultCard = (function () {
       .join('')
       .slice(0, 2)
       .toUpperCase();
+    const archiveStamp = t('astralArchive') || 'ASTRAL ARCHIVE';
+    const crestTag = t('astralCrest') || 'Astral Crest';
 
     return `
       <div class="portrait-fallback">
-        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${archetype.title} stylized emblem portrait">
+        <svg viewBox="0 0 240 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${archetype.title}">
           <defs>
             <linearGradient id="fbBg-${archetype.id}" x1="0" y1="0" x2="1" y2="1">
               <stop offset="0%" stop-color="#141335" />
@@ -163,9 +177,9 @@ window.KimiType.ResultCard = (function () {
             ${emblemSvg}
           </g>
           <text x="120" y="254" text-anchor="middle" fill="#f4f3ff" font-family="Cinzel, Georgia, serif" font-size="22" font-weight="700" letter-spacing="4">${initials}</text>
-          <text x="120" y="278" text-anchor="middle" fill="${c2}" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">${archetype.code} // ASTRAL ARCHIVE</text>
+          <text x="120" y="278" text-anchor="middle" fill="${c2}" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="2">${archetype.code} // ${archiveStamp}</text>
         </svg>
-        <span class="portrait-source-tag">Astral Crest</span>
+        <span class="portrait-source-tag">${crestTag}</span>
       </div>
     `;
   }
@@ -285,13 +299,8 @@ window.KimiType.ResultCard = (function () {
      Render KimiType Profile Card DOM
      ------------------------------------------------------------------------ */
 
-  function render(rawScores) {
-    renderToken += 1;
-    const token = renderToken;
-
-    const result = calculateResult(rawScores);
-    currentResult = result;
-    const arch = result.archetype;
+  function populateCardText(result) {
+    const arch = locArch(result.archetype);
 
     if (els.card) {
       els.card.style.setProperty('--card-accent', arch.colors[0]);
@@ -312,14 +321,32 @@ window.KimiType.ResultCard = (function () {
     if (els.duoNote) els.duoNote.textContent = arch.duo.note;
     if (els.nemesisName) els.nemesisName.textContent = arch.nemesis.title;
     if (els.nemesisNote) els.nemesisNote.textContent = arch.nemesis.note;
+  }
 
-    renderStatBars(result.percentages);
-    fetchAndDisplayPortrait(arch, token);
+  function render(rawScores) {
+    renderToken += 1;
+    const token = renderToken;
+
+    const result = calculateResult(rawScores);
+    currentResult = result;
+
+    populateCardText(result);
+    renderStatBars(result.percentages, true);
+    fetchAndDisplayPortrait(locArch(result.archetype), token);
 
     return result;
   }
 
-  function renderStatBars(percentages) {
+  function refreshLanguage() {
+    if (!currentResult) return;
+    populateCardText(currentResult);
+    renderStatBars(currentResult.percentages, false);
+    if (!currentPortraitUrl && els.portraitFrame) {
+      els.portraitFrame.innerHTML = buildFallbackPortraitHTML(locArch(currentResult.archetype));
+    }
+  }
+
+  function renderStatBars(percentages, animate) {
     if (!els.statsList) return;
     els.statsList.innerHTML = '';
 
@@ -333,7 +360,7 @@ window.KimiType.ResultCard = (function () {
 
       const label = document.createElement('span');
       label.className = 'stat-name';
-      label.textContent = axis.label;
+      label.textContent = axisLabel(axis.key);
 
       const track = document.createElement('div');
       track.className = 'stat-track';
@@ -341,7 +368,7 @@ window.KimiType.ResultCard = (function () {
       const fill = document.createElement('div');
       fill.className = 'stat-fill';
       fill.setAttribute('data-axis', axis.key);
-      fill.style.width = '0%';
+      fill.style.width = animate ? '0%' : pct + '%';
       track.appendChild(fill);
 
       const val = document.createElement('span');
@@ -353,16 +380,20 @@ window.KimiType.ResultCard = (function () {
       row.appendChild(val);
       els.statsList.appendChild(row);
 
-      fillsToAnimate.push({ el: fill, target: pct });
+      if (animate) {
+        fillsToAnimate.push({ el: fill, target: pct });
+      }
     });
 
-    requestAnimationFrame(function () {
+    if (animate) {
       requestAnimationFrame(function () {
-        fillsToAnimate.forEach(function (item) {
-          item.el.style.width = item.target + '%';
+        requestAnimationFrame(function () {
+          fillsToAnimate.forEach(function (item) {
+            item.el.style.width = item.target + '%';
+          });
         });
       });
-    });
+    }
   }
 
   /* ------------------------------------------------------------------------
@@ -533,7 +564,7 @@ window.KimiType.ResultCard = (function () {
 
     ctx.fillStyle = c2;
     ctx.font = '600 13px "JetBrains Mono", monospace';
-    ctx.fillText(arch.code + ' // ASTRAL ARCHIVE', cx, y + h - 46);
+    ctx.fillText(arch.code + ' // ' + (t('astralArchive') || 'ASTRAL ARCHIVE'), cx, y + h - 46);
     ctx.textAlign = 'left';
   }
 
@@ -544,7 +575,7 @@ window.KimiType.ResultCard = (function () {
     canvas.width = W;
     canvas.height = H;
     const ctx = canvas.getContext('2d');
-    const arch = result.archetype;
+    const arch = locArch(result.archetype);
     const c1 = arch.colors[0];
     const c2 = arch.colors[1];
 
@@ -595,7 +626,7 @@ window.KimiType.ResultCard = (function () {
     // Top Header Bar
     ctx.fillStyle = '#c4c1e0';
     ctx.font = '700 16px Cinzel, Georgia, serif';
-    ctx.fillText('KIMITYPE PROFILE CARD', 66, 78);
+    ctx.fillText(t('cardBrandUpper') || 'KIMITYPE PROFILE CARD', 66, 78);
 
     // Code Pill
     drawRoundRect(ctx, W - 156, 54, 90, 32, 8);
@@ -670,7 +701,7 @@ window.KimiType.ResultCard = (function () {
 
     ctx.fillStyle = '#8b86b0';
     ctx.font = '600 12px "JetBrains Mono", monospace';
-    ctx.fillText('ICONIC RESONANCE', mx + 18, my + 28);
+    ctx.fillText(t('iconicResonanceUpper') || 'ICONIC RESONANCE', mx + 18, my + 28);
 
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 20px Outfit, sans-serif';
@@ -716,7 +747,7 @@ window.KimiType.ResultCard = (function () {
     const statsStartY = Math.max(384, afterDescY + 14);
     ctx.fillStyle = '#8b86b0';
     ctx.font = '600 13px "JetBrains Mono", monospace';
-    ctx.fillText('SOUL RESONANCE BREAKDOWN', rx, statsStartY);
+    ctx.fillText(t('statsTitleUpper') || 'SOUL RESONANCE BREAKDOWN', rx, statsStartY);
 
     window.KimiType.AXES.forEach(function (axis, idx) {
       const rowY = statsStartY + 26 + idx * 32;
@@ -724,7 +755,7 @@ window.KimiType.ResultCard = (function () {
 
       ctx.fillStyle = '#f4f3ff';
       ctx.font = '600 15px Outfit, sans-serif';
-      ctx.fillText(axis.label, rx, rowY + 11);
+      ctx.fillText(axisLabel(axis.key), rx, rowY + 11);
 
       const trackX = rx + 112;
       const trackW = rw - 172;
@@ -766,7 +797,7 @@ window.KimiType.ResultCard = (function () {
 
     ctx.fillStyle = '#5eead4';
     ctx.font = '600 12px "JetBrains Mono", monospace';
-    ctx.fillText('✦ BEST DUO MATCH', rx + 16, affY + 24);
+    ctx.fillText(t('duoLabelUpper') || '✦ BEST DUO MATCH', rx + 16, affY + 24);
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 17px Outfit, sans-serif';
     ctx.fillText(arch.duo.title, rx + 16, affY + 49);
@@ -785,7 +816,7 @@ window.KimiType.ResultCard = (function () {
 
     ctx.fillStyle = '#ff6b9d';
     ctx.font = '600 12px "JetBrains Mono", monospace';
-    ctx.fillText('⚡ NATURAL NEMESIS', nx + 16, affY + 24);
+    ctx.fillText(t('nemesisLabelUpper') || '⚡ NATURAL NEMESIS', nx + 16, affY + 24);
     ctx.fillStyle = '#ffffff';
     ctx.font = '700 17px Outfit, sans-serif';
     ctx.fillText(arch.nemesis.title, nx + 16, affY + 49);
@@ -797,7 +828,7 @@ window.KimiType.ResultCard = (function () {
     ctx.fillStyle = 'rgba(196, 193, 224, 0.45)';
     ctx.font = '500 12px "JetBrains Mono", monospace';
     ctx.textAlign = 'right';
-    ctx.fillText('KimiType • Visual Novel Personality Quiz', W - 66, H - 46);
+    ctx.fillText(t('cardFooter') || 'KimiType • Visual Novel Personality Quiz', W - 66, H - 46);
     ctx.textAlign = 'left';
 
     return canvas;
@@ -836,9 +867,10 @@ window.KimiType.ResultCard = (function () {
   function downloadProfileCardImage() {
     if (!currentResult) return Promise.resolve(false);
     const resultSnapshot = currentResult;
-    const filename = 'kimitype-' + resultSnapshot.archetype.id + '.png';
+    const langSuffix = window.KimiType.I18N && window.KimiType.I18N.getLang() === 'fr' ? '-fr' : '';
+    const filename = 'kimitype-' + resultSnapshot.archetype.id + langSuffix + '.png';
 
-    showToast('Generating your Profile Card PNG...');
+    showToast(t('toastGenerating') || 'Generating your Profile Card PNG...');
 
     return loadCORSImage(currentPortraitUrl)
       .then(function (safeImg) {
@@ -846,11 +878,11 @@ window.KimiType.ResultCard = (function () {
         return triggerDownload(canvas, filename);
       })
       .then(function () {
-        showToast('Profile Card saved as PNG!');
+        showToast(t('toastSaved') || 'Profile Card saved as PNG!');
         return true;
       })
       .catch(function () {
-        showToast('Could not export card image—please try again.');
+        showToast(t('toastError') || 'Could not export card image—please try again.');
         return false;
       });
   }
@@ -922,6 +954,7 @@ window.KimiType.ResultCard = (function () {
   return {
     init: init,
     render: render,
+    refreshLanguage: refreshLanguage,
     reset: reset,
     calculateResult: calculateResult,
     generateCardCanvas: generateCardCanvas,

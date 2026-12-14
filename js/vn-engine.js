@@ -18,6 +18,9 @@ window.KimiType.VNEngine = (function () {
       active: false,
       sceneIndex: 0,
       lineIndex: 0,
+      lastChoiceIndex: null,
+      currentCharacterId: 'sora',
+      currentExpression: 'neutral',
       phase: 'idle', // 'idle' | 'intro' | 'choosing' | 'reaction' | 'done'
       fullText: '',
       charIndex: 0,
@@ -30,6 +33,15 @@ window.KimiType.VNEngine = (function () {
         mystery: 0
       }
     };
+  }
+
+  function t(key) {
+    return window.KimiType.I18N ? window.KimiType.I18N.t(key) : '';
+  }
+
+  function getScene(index) {
+    const raw = window.KimiType.STORY[index];
+    return window.KimiType.I18N ? window.KimiType.I18N.getLocalizedScene(raw) : raw;
   }
 
   function init(domElements, hooks) {
@@ -52,10 +64,15 @@ window.KimiType.VNEngine = (function () {
 
   function applyCharacterMeta(charId) {
     const meta = window.KimiType.CharacterSVG.getCharacterMeta(charId);
+    state.currentCharacterId = meta.id;
     window.KimiType.CharacterSVG.mount(els.characterContainer, meta.id);
 
     if (els.speakerName) els.speakerName.textContent = meta.name;
-    if (els.speakerRole) els.speakerRole.textContent = meta.role;
+    if (els.speakerRole) {
+      els.speakerRole.textContent = window.KimiType.I18N
+        ? window.KimiType.I18N.getCharacterRole(meta.id, meta.role)
+        : meta.role;
+    }
     if (els.nameplate) {
       els.nameplate.style.setProperty('--speaker-accent', meta.accent);
       els.nameplate.style.setProperty('--speaker-accent-bg', meta.accentBg);
@@ -92,16 +109,17 @@ window.KimiType.VNEngine = (function () {
       return;
     }
 
-    const scene = story[index];
+    const scene = getScene(index);
     state.sceneIndex = index;
     state.lineIndex = 0;
+    state.lastChoiceIndex = null;
     state.phase = 'intro';
 
     // Update HUD & Atmospheric Mood
     const total = story.length;
     const currentNum = index + 1;
     if (els.location) els.location.textContent = scene.location;
-    if (els.progressText) els.progressText.textContent = 'Scene ' + currentNum + ' / ' + total;
+    if (els.progressText) els.progressText.textContent = (t('sceneLabel') || 'Scene') + ' ' + currentNum + ' / ' + total;
     if (els.progressFill) {
       els.progressFill.style.width = ((currentNum / total) * 100) + '%';
     }
@@ -121,12 +139,13 @@ window.KimiType.VNEngine = (function () {
   }
 
   function showIntroLine(lineIdx) {
-    const scene = window.KimiType.STORY[state.sceneIndex];
+    const scene = getScene(state.sceneIndex);
     const line = scene.intro[lineIdx];
     if (!line) return;
 
     state.lineIndex = lineIdx;
     state.phase = 'intro';
+    state.currentExpression = line.expression;
     if (els.dialogueBox) els.dialogueBox.classList.remove('is-waiting-choice');
 
     if (line.character) {
@@ -151,7 +170,7 @@ window.KimiType.VNEngine = (function () {
 
     if (els.dialogueText) els.dialogueText.textContent = '';
     if (els.advanceIndicator) els.advanceIndicator.classList.remove('is-visible');
-    if (els.dialogueHint) els.dialogueHint.textContent = 'Tap to complete';
+    if (els.dialogueHint) els.dialogueHint.textContent = t('hintTyping') || 'Tap to complete';
 
     function step() {
       if (!state.active) return;
@@ -183,7 +202,7 @@ window.KimiType.VNEngine = (function () {
     clearTypingTimer();
     state.isTyping = false;
 
-    const scene = window.KimiType.STORY[state.sceneIndex];
+    const scene = getScene(state.sceneIndex);
 
     if (state.phase === 'intro' && state.lineIndex === scene.intro.length - 1) {
       presentChoices(scene.choices);
@@ -193,9 +212,9 @@ window.KimiType.VNEngine = (function () {
     if (els.advanceIndicator) els.advanceIndicator.classList.add('is-visible');
     if (els.dialogueHint) {
       if (state.phase === 'reaction' && state.sceneIndex === window.KimiType.STORY.length - 1) {
-        els.dialogueHint.textContent = 'Tap to reveal your KimiType';
+        els.dialogueHint.textContent = t('hintReveal') || 'Tap to reveal your KimiType';
       } else {
-        els.dialogueHint.textContent = 'Tap to continue';
+        els.dialogueHint.textContent = t('hintContinue') || 'Tap to continue';
       }
     }
   }
@@ -204,7 +223,7 @@ window.KimiType.VNEngine = (function () {
     state.phase = 'choosing';
     if (els.dialogueBox) els.dialogueBox.classList.add('is-waiting-choice');
     if (els.advanceIndicator) els.advanceIndicator.classList.remove('is-visible');
-    if (els.dialogueHint) els.dialogueHint.textContent = 'Pick a choice';
+    if (els.dialogueHint) els.dialogueHint.textContent = t('hintChoose') || 'Pick a choice';
 
     if (!els.choicesContainer) return;
     els.choicesContainer.innerHTML = '';
@@ -245,9 +264,12 @@ window.KimiType.VNEngine = (function () {
   function selectChoice(choiceIndex) {
     if (!state.active || state.phase !== 'choosing') return;
 
-    const scene = window.KimiType.STORY[state.sceneIndex];
+    const scene = getScene(state.sceneIndex);
     const choice = scene.choices[choiceIndex];
     if (!choice) return;
+
+    state.lastChoiceIndex = choiceIndex;
+    state.currentExpression = choice.reaction.expression;
 
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
@@ -286,7 +308,7 @@ window.KimiType.VNEngine = (function () {
       return;
     }
 
-    const scene = window.KimiType.STORY[state.sceneIndex];
+    const scene = getScene(state.sceneIndex);
 
     if (state.phase === 'intro') {
       if (state.lineIndex + 1 < scene.intro.length) {
@@ -338,6 +360,78 @@ window.KimiType.VNEngine = (function () {
     }
   }
 
+  function refreshLanguage() {
+    if (!state.active) return;
+
+    const story = window.KimiType.STORY;
+    const scene = getScene(state.sceneIndex);
+    if (!scene) return;
+
+    // Refresh HUD, role & expression badge
+    const currentNum = state.sceneIndex + 1;
+    if (els.location) els.location.textContent = scene.location;
+    if (els.progressText) {
+      els.progressText.textContent = (t('sceneLabel') || 'Scene') + ' ' + currentNum + ' / ' + story.length;
+    }
+
+    const meta = window.KimiType.CharacterSVG.getCharacterMeta(state.currentCharacterId);
+    if (els.speakerRole) {
+      els.speakerRole.textContent = window.KimiType.I18N
+        ? window.KimiType.I18N.getCharacterRole(meta.id, meta.role)
+        : meta.role;
+    }
+    if (els.expressionBadge && window.KimiType.I18N) {
+      els.expressionBadge.textContent = window.KimiType.I18N.getExpressionLabel(state.currentExpression);
+    }
+
+    // Refresh current dialogue text & choice buttons seamlessly in place
+    if (state.phase === 'intro' || state.phase === 'choosing') {
+      const line = scene.intro[state.lineIndex];
+      if (line) {
+        state.fullText = line.text;
+        if (state.isTyping) {
+          clearTypingTimer();
+          state.charIndex = line.text.length;
+          if (els.dialogueText) els.dialogueText.textContent = line.text;
+          finishCurrentLine();
+        } else if (els.dialogueText) {
+          els.dialogueText.textContent = line.text;
+        }
+      }
+      if (state.phase === 'choosing') {
+        if (els.dialogueHint) els.dialogueHint.textContent = t('hintChoose') || 'Pick a choice';
+        if (els.choicesContainer) {
+          const btns = els.choicesContainer.children;
+          for (let i = 0; i < btns.length; i += 1) {
+            const labelEl = btns[i].children && btns[i].children[1];
+            if (labelEl && scene.choices[i]) {
+              labelEl.textContent = scene.choices[i].text;
+            }
+          }
+        }
+      }
+    } else if (state.phase === 'reaction' && state.lastChoiceIndex !== null) {
+      const choice = scene.choices[state.lastChoiceIndex];
+      if (choice && choice.reaction) {
+        state.fullText = choice.reaction.text;
+        if (state.isTyping) {
+          clearTypingTimer();
+          state.charIndex = choice.reaction.text.length;
+          if (els.dialogueText) els.dialogueText.textContent = choice.reaction.text;
+          finishCurrentLine();
+        } else {
+          if (els.dialogueText) els.dialogueText.textContent = choice.reaction.text;
+          if (els.dialogueHint) {
+            els.dialogueHint.textContent =
+              state.sceneIndex === story.length - 1
+                ? (t('hintReveal') || 'Tap to reveal your KimiType')
+                : (t('hintContinue') || 'Tap to continue');
+          }
+        }
+      }
+    }
+  }
+
   function getScores() {
     return Object.assign({}, state.scores);
   }
@@ -346,6 +440,7 @@ window.KimiType.VNEngine = (function () {
     init: init,
     start: start,
     reset: reset,
+    refreshLanguage: refreshLanguage,
     handleKeyDown: handleKeyDown,
     getScores: getScores
   };

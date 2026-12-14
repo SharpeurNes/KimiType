@@ -49,6 +49,44 @@
 
     let activeScreen = 'title';
 
+    function applyLanguage(lang) {
+      if (!window.KimiType.I18N) return;
+      const activeLang = window.KimiType.I18N.setLang(lang);
+      document.title = window.KimiType.I18N.t('pageTitle');
+
+      // Sync all flag switcher buttons across screens
+      const langBtns = document.querySelectorAll('.lang-btn');
+      for (let i = 0; i < langBtns.length; i += 1) {
+        const btn = langBtns[i];
+        const isSelected = btn.getAttribute('data-lang') === activeLang;
+        btn.classList.toggle('is-active', isSelected);
+        btn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+      }
+
+      // Translate static text nodes
+      const textNodes = document.querySelectorAll('[data-i18n]');
+      for (let i = 0; i < textNodes.length; i += 1) {
+        const key = textNodes[i].getAttribute('data-i18n');
+        textNodes[i].textContent = window.KimiType.I18N.t(key);
+      }
+
+      const htmlNodes = document.querySelectorAll('[data-i18n-html]');
+      for (let i = 0; i < htmlNodes.length; i += 1) {
+        const key = htmlNodes[i].getAttribute('data-i18n-html');
+        htmlNodes[i].innerHTML = window.KimiType.I18N.t(key);
+      }
+
+      if (btnHudRestart) {
+        const restartLabel = window.KimiType.I18N.t('restartTitle');
+        btnHudRestart.setAttribute('title', restartLabel);
+        btnHudRestart.setAttribute('aria-label', restartLabel);
+      }
+
+      // Refresh active VN scene & Result Card in real time!
+      window.KimiType.VNEngine.refreshLanguage();
+      window.KimiType.ResultCard.refreshLanguage();
+    }
+
     function showScreen(name) {
       activeScreen = name;
       if (document.activeElement && typeof document.activeElement.blur === 'function') {
@@ -114,6 +152,20 @@
     });
 
     spawnAmbientParticles(particlesContainer);
+
+    // Wire Flag Language Switchers (Title, Mid-Game VN HUD, Result Screen)
+    const langBtns = document.querySelectorAll('.lang-btn');
+    for (let i = 0; i < langBtns.length; i += 1) {
+      langBtns[i].addEventListener('click', function () {
+        const targetLang = this.getAttribute('data-lang');
+        applyLanguage(targetLang);
+      });
+    }
+
+    // Apply default/persisted language on startup (default: English)
+    if (window.KimiType.I18N) {
+      applyLanguage(window.KimiType.I18N.init());
+    }
 
     // Button Events
     if (btnStartRoute) {

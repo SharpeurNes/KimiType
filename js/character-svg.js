@@ -566,7 +566,9 @@ window.KimiType.CharacterSVG = (function () {
       }
     }
     if (badgeEl) {
-      badgeEl.textContent = EXPRESSION_LABELS[valid];
+      badgeEl.textContent = window.KimiType.I18N
+        ? window.KimiType.I18N.getExpressionLabel(valid)
+        : EXPRESSION_LABELS[valid];
     }
   }
 

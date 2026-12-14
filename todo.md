@@ -28,3 +28,9 @@
 - [x] Lock VN dialogue box to a strict fixed height so the character never shifts, and optimize full mobile viewport layout in `styles.css` & `index.html`
 - [x] Replace Discord copy with a high-DPI HTML5 Canvas PNG **Download Profile Card** generator in `js/result-card.js` & `js/main.js`
 - [x] Run automated verification for all 15 scenes, 8-archetype reachability, character cast switching, PNG export logic, and mobile layout rules
+
+## Phase 3: Bilingual EN/FR Support & Live Flag Switcher
+- [x] Create `data/i18n.js` with full English (default) and witty natural French translations for UI, 5 cast roles, 8 archetypes, and all 15 scenes
+- [x] Add crisp inline SVG UK & France flag switcher to `index.html` and `styles.css` (accessible on Title, mid-game VN HUD, and Result screen)
+- [x] Wire live mid-game & result-card language switching (including localized PNG Profile Card export) across `vn-engine.js`, `result-card.js`, and `main.js`
+- [x] Verify live EN/FR switching mid-scene, on choices, on reactions, on Result Card, and on PNG export
