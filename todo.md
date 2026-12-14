@@ -34,3 +34,9 @@
 - [x] Add crisp inline SVG UK & France flag switcher to `index.html` and `styles.css` (accessible on Title, mid-game VN HUD, and Result screen)
 - [x] Wire live mid-game & result-card language switching (including localized PNG Profile Card export) across `vn-engine.js`, `result-card.js`, and `main.js`
 - [x] Verify live EN/FR switching mid-scene, on choices, on reactions, on Result Card, and on PNG export
+
+## Phase 4: Game Juice, Tap-Anywhere, Choice Impact & Hero Result Reveal
+- [x] Shorten all 8 archetype descriptions & verdict lines in `data/archetypes.js` and `data/i18n.js` so the result feels punchy and personal
+- [x] Add distinct color palette per choice + click impact burst/particles/aura flash + tap-anywhere dialogue advance in `js/vn-engine.js`, `js/main.js`, and `styles.css`
+- [x] Redesign Result Reveal (`index.html`, `styles.css`, `js/result-card.js`) to put the Archetype front-and-center with holographic sweep, archetype-colored celebration burst, and cleaner secondary stats/affinity hierarchy
+- [x] Verify tap-anywhere advance, choice impact animations, Hero Result Reveal, and localized PNG export

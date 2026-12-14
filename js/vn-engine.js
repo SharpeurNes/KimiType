@@ -7,11 +7,14 @@ window.KimiType = window.KimiType || {};
 
 window.KimiType.VNEngine = (function () {
   const TYPE_SPEED_MS = 18;
+  const IMPACT_DELAY_MS = 280;
+  const CHOICE_COLORS = ['#5ce1e6', '#ff6b9d', '#ffd166', '#a78bfa'];
 
   let els = {};
   let callbacks = {};
   let state = createInitialState();
   let typingTimer = null;
+  let impactTimer = null;
 
   function createInitialState() {
     return {
@@ -50,8 +53,25 @@ window.KimiType.VNEngine = (function () {
 
     window.KimiType.CharacterSVG.mount(els.characterContainer, 'sora');
 
-    if (els.dialogueBox) {
-      els.dialogueBox.addEventListener('click', handleDialogueAdvance);
+    // Click/tap anywhere on the VN screen (empty space, character, or dialogue box) advances text!
+    const clickRoot = els.vnScreen || els.dialogueBox;
+    if (clickRoot) {
+      clickRoot.addEventListener('click', function (event) {
+        if (!state.active) return;
+        if (
+          event.target &&
+          typeof event.target.closest === 'function' &&
+          event.target.closest('button, .vn-hud, .lang-switcher, .choice-btn')
+        ) {
+          return;
+        }
+        if (state.phase === 'intro' || state.phase === 'reaction') {
+          if (typeof event.clientX === 'number' && typeof event.clientY === 'number' && (event.clientX || event.clientY)) {
+            spawnTapRipple(event.clientX, event.clientY);
+          }
+          handleDialogueAdvance();
+        }
+      });
     }
   }
 
@@ -59,6 +79,94 @@ window.KimiType.VNEngine = (function () {
     if (typingTimer !== null) {
       clearTimeout(typingTimer);
       typingTimer = null;
+    }
+  }
+
+  function clearImpactTimer() {
+    if (impactTimer !== null) {
+      clearTimeout(impactTimer);
+      impactTimer = null;
+    }
+  }
+
+  function spawnTapRipple(x, y) {
+    if (!els.fxLayer) return;
+    const ripple = document.createElement('span');
+    ripple.className = 'tap-ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    els.fxLayer.appendChild(ripple);
+    setTimeout(function () {
+      if (ripple.parentNode) ripple.parentNode.removeChild(ripple);
+    }, 460);
+  }
+
+  function spawnChoiceImpact(btnEl, colorIdx, event) {
+    const color = CHOICE_COLORS[colorIdx % CHOICE_COLORS.length];
+
+    // 1. Colored radial aura flash across screen
+    if (els.impactFlash) {
+      els.impactFlash.style.setProperty('--impact-color', color);
+      els.impactFlash.classList.remove('is-flashing');
+      void els.impactFlash.offsetWidth;
+      els.impactFlash.classList.add('is-flashing');
+    }
+
+    // 2. Subtle stage impact thump
+    if (els.stage) {
+      els.stage.classList.remove('is-impact');
+      void els.stage.offsetWidth;
+      els.stage.classList.add('is-impact');
+    }
+
+    // 3. Radial spark burst from click point or button center
+    if (!els.fxLayer) return;
+    let cx = window.innerWidth ? window.innerWidth / 2 : 300;
+    let cy = window.innerHeight ? window.innerHeight * 0.45 : 300;
+
+    if (event && typeof event.clientX === 'number' && event.clientX > 0) {
+      cx = event.clientX;
+      cy = event.clientY;
+    } else if (btnEl && typeof btnEl.getBoundingClientRect === 'function') {
+      const rect = btnEl.getBoundingClientRect();
+      cx = rect.left + rect.width / 2;
+      cy = rect.top + rect.height / 2;
+    }
+
+    // Expanding shockwave ring
+    const ring = document.createElement('span');
+    ring.className = 'impact-ring';
+    ring.style.left = cx + 'px';
+    ring.style.top = cy + 'px';
+    ring.style.setProperty('--spark-color', color);
+    els.fxLayer.appendChild(ring);
+    setTimeout(function () {
+      if (ring.parentNode) ring.parentNode.removeChild(ring);
+    }, 520);
+
+    // 14 crisp energy sparks flying outward
+    const sparkCount = 14;
+    for (let i = 0; i < sparkCount; i += 1) {
+      const spark = document.createElement('span');
+      spark.className = 'impact-spark';
+      const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.35;
+      const dist = 46 + Math.random() * 68;
+      const dx = (Math.cos(angle) * dist).toFixed(1);
+      const dy = (Math.sin(angle) * dist).toFixed(1);
+      const size = (4 + Math.random() * 4.5).toFixed(1);
+
+      spark.style.left = cx + 'px';
+      spark.style.top = cy + 'px';
+      spark.style.width = size + 'px';
+      spark.style.height = size + 'px';
+      spark.style.setProperty('--dx', dx + 'px');
+      spark.style.setProperty('--dy', dy + 'px');
+      spark.style.setProperty('--spark-color', i % 3 === 0 ? '#ffffff' : color);
+      els.fxLayer.appendChild(spark);
+
+      setTimeout(function () {
+        if (spark.parentNode) spark.parentNode.removeChild(spark);
+      }, 560);
     }
   }
 
@@ -81,12 +189,14 @@ window.KimiType.VNEngine = (function () {
 
   function reset() {
     clearTypingTimer();
+    clearImpactTimer();
     state = createInitialState();
     hideChoices();
     window.KimiType.CharacterSVG.resetMount();
     if (els.dialogueText) els.dialogueText.textContent = '';
     if (els.advanceIndicator) els.advanceIndicator.classList.remove('is-visible');
     if (els.dialogueBox) els.dialogueBox.classList.remove('is-waiting-choice');
+    if (els.vnScreen) els.vnScreen.classList.remove('can-advance');
     applyCharacterMeta('sora');
     window.KimiType.CharacterSVG.setExpression(
       els.characterContainer,
@@ -147,6 +257,7 @@ window.KimiType.VNEngine = (function () {
     state.phase = 'intro';
     state.currentExpression = line.expression;
     if (els.dialogueBox) els.dialogueBox.classList.remove('is-waiting-choice');
+    if (els.vnScreen) els.vnScreen.classList.add('can-advance');
 
     if (line.character) {
       applyCharacterMeta(line.character);
@@ -222,8 +333,9 @@ window.KimiType.VNEngine = (function () {
   function presentChoices(choices) {
     state.phase = 'choosing';
     if (els.dialogueBox) els.dialogueBox.classList.add('is-waiting-choice');
+    if (els.vnScreen) els.vnScreen.classList.remove('can-advance');
     if (els.advanceIndicator) els.advanceIndicator.classList.remove('is-visible');
-    if (els.dialogueHint) els.dialogueHint.textContent = t('hintChoose') || 'Pick a choice';
+    if (els.dialogueHint) els.dialogueHint.textContent = t('hintChoose') || 'Choose your answer';
 
     if (!els.choicesContainer) return;
     els.choicesContainer.innerHTML = '';
@@ -232,21 +344,23 @@ window.KimiType.VNEngine = (function () {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'choice-btn';
-      btn.style.animationDelay = (idx * 50) + 'ms';
+      btn.style.animationDelay = (idx * 55) + 'ms';
       btn.setAttribute('data-choice-index', String(idx));
+      btn.setAttribute('data-color-idx', String(idx % 4));
 
       const keyBadge = document.createElement('span');
       keyBadge.className = 'choice-key';
       keyBadge.textContent = String(idx + 1);
 
       const labelSpan = document.createElement('span');
+      labelSpan.className = 'choice-label';
       labelSpan.textContent = choice.text;
 
       btn.appendChild(keyBadge);
       btn.appendChild(labelSpan);
 
-      btn.addEventListener('click', function () {
-        selectChoice(idx);
+      btn.addEventListener('click', function (ev) {
+        selectChoice(idx, ev);
       });
 
       els.choicesContainer.appendChild(btn);
@@ -261,7 +375,7 @@ window.KimiType.VNEngine = (function () {
     els.choicesContainer.innerHTML = '';
   }
 
-  function selectChoice(choiceIndex) {
+  function selectChoice(choiceIndex, clickEvent) {
     if (!state.active || state.phase !== 'choosing') return;
 
     const scene = getScene(state.sceneIndex);
@@ -270,11 +384,13 @@ window.KimiType.VNEngine = (function () {
 
     state.lastChoiceIndex = choiceIndex;
     state.currentExpression = choice.reaction.expression;
+    state.phase = 'impact';
 
     if (document.activeElement && typeof document.activeElement.blur === 'function') {
       document.activeElement.blur();
     }
 
+    // Apply weighted personality points immediately
     const weights = choice.weights || {};
     Object.keys(weights).forEach(function (axis) {
       if (Object.prototype.hasOwnProperty.call(state.scores, axis)) {
@@ -282,18 +398,46 @@ window.KimiType.VNEngine = (function () {
       }
     });
 
-    hideChoices();
-    state.phase = 'reaction';
-    if (els.dialogueBox) els.dialogueBox.classList.remove('is-waiting-choice');
+    // Visual impact juice on chosen button + dismiss others
+    let selectedBtn = null;
+    if (els.choicesContainer && els.choicesContainer.children) {
+      const btns = els.choicesContainer.children;
+      for (let i = 0; i < btns.length; i += 1) {
+        if (i === choiceIndex) {
+          selectedBtn = btns[i];
+          btns[i].classList.add('is-selected');
+        } else {
+          btns[i].classList.add('is-dismissed');
+        }
+      }
+    }
 
-    window.KimiType.CharacterSVG.setExpression(
-      els.characterContainer,
-      els.expressionBadge,
-      choice.reaction.expression,
-      true
-    );
+    spawnChoiceImpact(selectedBtn, choiceIndex, clickEvent);
 
-    startTypewriter(choice.reaction.text);
+    // Brief juicy impact beat before revealing the character's reaction
+    clearImpactTimer();
+    impactTimer = setTimeout(function () {
+      impactTimer = null;
+      if (!state.active) return;
+
+      hideChoices();
+      state.phase = 'reaction';
+      if (els.dialogueBox) els.dialogueBox.classList.remove('is-waiting-choice');
+      if (els.vnScreen) els.vnScreen.classList.add('can-advance');
+
+      const freshScene = getScene(state.sceneIndex);
+      const freshChoice = freshScene && freshScene.choices[choiceIndex];
+      const reaction = freshChoice ? freshChoice.reaction : choice.reaction;
+
+      window.KimiType.CharacterSVG.setExpression(
+        els.characterContainer,
+        els.expressionBadge,
+        reaction.expression,
+        true
+      );
+
+      startTypewriter(reaction.text);
+    }, IMPACT_DELAY_MS);
   }
 
   function handleDialogueAdvance() {

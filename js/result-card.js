@@ -323,16 +323,68 @@ window.KimiType.ResultCard = (function () {
     if (els.nemesisNote) els.nemesisNote.textContent = arch.nemesis.note;
   }
 
+  function spawnResultCelebration(c1, c2) {
+    if (!els.fxLayer) return;
+    const palette = [c1, c2, '#ffd166', '#ffffff'];
+    const cx = window.innerWidth ? window.innerWidth / 2 : 500;
+    const cy = window.innerHeight ? window.innerHeight * 0.32 : 240;
+
+    for (let i = 0; i < 32; i += 1) {
+      const piece = document.createElement('span');
+      piece.className = 'celebration-piece';
+      const angle = (Math.PI * 2 * i) / 32 + (Math.random() - 0.5) * 0.3;
+      const dist = 110 + Math.random() * 260;
+      const dx = (Math.cos(angle) * dist).toFixed(1);
+      const dy = (Math.sin(angle) * dist - 75).toFixed(1);
+      const w = (5 + Math.random() * 6).toFixed(1);
+      const h = (5 + Math.random() * 6).toFixed(1);
+      const dur = (1.1 + Math.random() * 0.85).toFixed(2);
+      const delay = (Math.random() * 0.18).toFixed(2);
+      const rot = Math.round((Math.random() - 0.5) * 900);
+
+      piece.style.left = cx + 'px';
+      piece.style.top = cy + 'px';
+      piece.style.width = w + 'px';
+      piece.style.height = h + 'px';
+      piece.style.setProperty('--cx', dx + 'px');
+      piece.style.setProperty('--cy', dy + 'px');
+      piece.style.setProperty('--dur', dur + 's');
+      piece.style.setProperty('--delay', delay + 's');
+      piece.style.setProperty('--rot', rot + 'deg');
+      piece.style.setProperty('--piece-color', palette[i % palette.length]);
+
+      els.fxLayer.appendChild(piece);
+      setTimeout(function () {
+        if (piece.parentNode) piece.parentNode.removeChild(piece);
+      }, 2200);
+    }
+  }
+
   function render(rawScores) {
     renderToken += 1;
     const token = renderToken;
 
     const result = calculateResult(rawScores);
     currentResult = result;
+    const localized = locArch(result.archetype);
+
+    // Tint the backdrop aura to match the player's archetype
+    if (els.backdrop) {
+      els.backdrop.style.setProperty('--reveal-accent', localized.colors[0]);
+      els.backdrop.style.setProperty('--reveal-accent-2', localized.colors[1]);
+    }
+
+    // Trigger dramatic reveal pop + prismatic holographic sweep
+    if (els.card) {
+      els.card.classList.remove('is-revealing');
+      void els.card.offsetWidth;
+      els.card.classList.add('is-revealing');
+    }
 
     populateCardText(result);
     renderStatBars(result.percentages, true);
-    fetchAndDisplayPortrait(locArch(result.archetype), token);
+    fetchAndDisplayPortrait(localized, token);
+    spawnResultCelebration(localized.colors[0], localized.colors[1]);
 
     return result;
   }
@@ -728,20 +780,20 @@ window.KimiType.ResultCard = (function () {
     ctx.fillStyle = '#09081a';
     ctx.fillText(badgeText, rx + 16, 148);
 
-    // Archetype Title
+    // Archetype Title (Hero Spotlight on PNG too!)
     ctx.fillStyle = '#ffffff';
-    ctx.font = '800 40px Cinzel, Georgia, serif';
-    ctx.fillText(arch.title, rx, 206);
+    ctx.font = '800 46px Cinzel, Georgia, serif';
+    ctx.fillText(arch.title, rx, 210);
 
     // Tagline
     ctx.fillStyle = c2;
-    ctx.font = '500 18px Outfit, sans-serif';
-    ctx.fillText(arch.tagline, rx, 236);
+    ctx.font = '600 19px Outfit, sans-serif';
+    ctx.fillText(arch.tagline, rx, 242);
 
-    // Description (wrapped cleanly)
+    // Concise 1-sentence Description
     ctx.fillStyle = '#c4c1e0';
     ctx.font = '400 16px Outfit, sans-serif';
-    const afterDescY = drawWrappedText(ctx, arch.description, rx, 272, rw, 25, 4);
+    const afterDescY = drawWrappedText(ctx, arch.description, rx, 278, rw, 25, 3);
 
     // Stat Bars Section
     const statsStartY = Math.max(384, afterDescY + 14);

@@ -21,11 +21,11 @@ window.KimiType.I18N = (function () {
       metaArchetypes: '<strong>8</strong> Anime Archetypes',
       sceneLabel: 'Scene',
       restartTitle: 'Return to Title Screen',
-      hintTyping: 'Tap to complete',
-      hintChoose: 'Pick a choice',
-      hintContinue: 'Tap to continue',
-      hintReveal: 'Tap to reveal your KimiType',
-      verdictPill: 'DOSSIER SEALED // FINAL VERDICT',
+      hintTyping: 'Tap anywhere to complete',
+      hintChoose: 'Choose your answer',
+      hintContinue: 'Tap anywhere to continue',
+      hintReveal: 'Tap anywhere to reveal your KimiType',
+      verdictPill: 'YOUR TRUE ARCHETYPE',
       cardBrand: 'KimiType Profile Card',
       cardBrandUpper: 'KIMITYPE PROFILE CARD',
       cardFooter: 'KimiType • Visual Novel Personality Quiz',
@@ -57,11 +57,11 @@ window.KimiType.I18N = (function () {
       metaArchetypes: '<strong>8</strong> Archétypes Anime',
       sceneLabel: 'Scène',
       restartTitle: 'Retour à l’écran titre',
-      hintTyping: 'Clique pour finir',
-      hintChoose: 'Choisis une réponse',
-      hintContinue: 'Clique pour continuer',
-      hintReveal: 'Clique pour révéler ton KimiType',
-      verdictPill: 'DOSSIER SCELLÉ // VERDICT FINAL',
+      hintTyping: 'Clique n’importe où pour finir',
+      hintChoose: 'Choisis ta réponse',
+      hintContinue: 'Clique n’importe où pour continuer',
+      hintReveal: 'Clique n’importe où pour révéler ton KimiType',
+      verdictPill: 'TON VRAI ARCHÉTYPE',
       cardBrand: 'Carte de Profil KimiType',
       cardBrandUpper: 'CARTE DE PROFIL KIMITYPE',
       cardFooter: 'KimiType • Quiz Visual Novel & Archétype',
@@ -113,33 +113,31 @@ window.KimiType.I18N = (function () {
       badge: 'Tacticien Glacial',
       tagline: 'Trois coups d’avance, zéro mot superflu.',
       description:
-        'Tu lis une salle bondée comme un échiquier pendant que les autres débattent encore des règles. Imperturbable sous pression et allergique aux drames inutiles, tu gardes ton jeu caché — mais ceux qui gagnent ta confiance découvrent un allié redoutablement fiable.',
-      verdictQuote:
-        '« Honnêtement, tu avais déjà décodé mon système dès la scène 3. Impressionnant — et un peu flippant. Voici ton dossier, Kuudere Calculateur. »',
+        'Calme, vif et toujours trois coups d’avance — tu zappes le drama et domines le plateau sans hausser la voix.',
+      verdictQuote: '« Tu avais lu toute la partie avant même le premier coup. »',
       duo: {
         title: 'Onee-san Protectrice',
-        note: 'Elle gère l’humain pendant que tu orchestres le plan parfait — un duo imbattable.'
+        note: 'Elle gère l’humain, tu orchestres le plan parfait.'
       },
       nemesis: {
         title: 'Genki Chaotique',
-        note: 'Impossible à prévoir, refuse de lire le plan, gagne quand même par miracle.'
+        note: 'Imprévisible, ne lit aucun plan, gagne quand même.'
       }
     },
     'chaotic-genki': {
       title: 'Genki Chaotique',
       badge: 'Électron Libre',
-      tagline: 'Zéro plan, cœur immense, 100 % énergie de protagoniste.',
+      tagline: 'Zéro plan, cœur immense, 100 % énergie de héros.',
       description:
-        'Pour toi, chaque porte fermée est une invitation à l’ouvrir avec des confettis. Porté par un enthousiasme contagieux, des instincts discutables et une vraie bienveillance, tu transformes chaque détour catastrophique en meilleur souvenir de la soirée.',
-      verdictQuote:
-        '« Mon carnet fume, deux règles ont été réécrites en direct et je souris quand même. Un seul verdict possible — Genki Chaotique ! »',
+        'De pures étincelles de protagoniste — tu ouvres chaque porte fermée avec des confettis et transformes le chaos en magie.',
+      verdictQuote: '« Deux règles brisées, zéro regret, 100 % bonne humeur ! »',
       duo: {
         title: 'Tsundere au Cœur Tendre',
-        note: 'Tu l’entraînes dans des plans absurdes ; elle prévoit secrètement des snacks pour deux.'
+        note: 'Tu crées l’aventure ; elle prévoit secrètement les snacks.'
       },
       nemesis: {
         title: 'Kuudere Calculateur',
-        note: 'Il avait un plan en 40 étapes. Tu as trébuché à la première et résolu la quarantième.'
+        note: 'Son plan en 40 étapes n’a pas survécu à ton étape 1.'
       }
     },
     'soft-hearted-tsundere': {
@@ -147,101 +145,95 @@ window.KimiType.I18N = (function () {
       badge: 'Épines & Cœur d’Or',
       tagline: 'Répliques piquantes dehors, loyauté absolue dedans.',
       description:
-        'Tu fais semblant de t’en moquer — juste avant de passer une nuit blanche pour réparer la bêtise d’un ami. Exigeant et vif d’esprit, tu sembles redoutable au premier regard, mais quiconque observe bien capte vite ta gentillesse derrière chaque soupir.',
-      verdictQuote:
-        '« Eh, ne croise pas les bras tout de suite ! Tu as joué les indifférents, mais ton score d’empathie brillait déjà. Pur Tsundere au Cœur Tendre. »',
+        'Tout en répliques piquantes dehors — et pourtant le premier à veiller toute la nuit pour aider tes amis.',
+      verdictQuote: '« Tu as joué les indifférents, mais ton cœur t’a trahi ! »',
       duo: {
         title: 'Genki Chaotique',
-        note: 'Chambrage non-stop, zéro ennui, et toujours les premiers à se défendre.'
+        note: 'Chambrage non-stop et soutien sans faille.'
       },
       nemesis: {
         title: 'Farceur Charismatique',
-        note: 'Il connaît exactement le bouton sur lequel appuyer juste pour te voir rougir.'
+        note: 'Sait toujours quel bouton presser pour te faire rougir.'
       }
     },
     'midnight-solitary-mage': {
       title: 'Mage Solitaire de Minuit',
       badge: 'Érudit Nocturne',
-      tagline: 'Collectionneur de savoirs oubliés pendant que le monde dort.',
+      tagline: 'Collectionneur de secrets pendant que le monde dort.',
       description:
-        'Tu préfères les bibliothèques au clair de lune, les mystères anciens et les discussions qui évitent le bavardage inutile. Indépendant et subtilement brillant, tu résous les crises avec une sagesse hors norme qui intrigue tout le monde.',
-      verdictQuote:
-        '« Le Miroir Astral a reconnu ta fréquence instantanément. Sage, insaisissable et un brin mystique — bienvenue, Mage Solitaire de Minuit. »',
+        'Indépendant, fin observateur et discrètement brillant — tu désamorces les tempêtes avec une sagesse rare.',
+      verdictQuote: '« Sage, insaisissable et un brin mystique. »',
       duo: {
         title: 'Dandere Rêveur',
-        note: 'Silences confortables, étoiles partagées et aucune obligation de faire la conversation.'
+        note: 'Silences complices sous les étoiles, zéro pression.'
       },
       nemesis: {
         title: 'Genki Chaotique',
-        note: 'Il a défoncé la porte de ton sanctuaire silencieux à 2h du matin avec un mégaphone.'
+        note: 'A débarqué dans ton sanctuaire calme à 2h du matin.'
       }
     },
     'protective-onee-san': {
       title: 'Onee-san Protectrice',
       badge: 'Gardienne de Velours',
-      tagline: 'Sourire doux, nerf d’acier, redoutable si on touche à tes proches.',
+      tagline: 'Sourire doux, nerf d’acier, gardienne de ton groupe.',
       description:
-        'Tu dégages une chaleur naturelle et une assurance calme partout où tu passes. Les autres respirent mieux à tes côtés : tu repères qui se sent exclu, apaises les tensions avec grâce et traces une ligne infranchissable dès qu’on menace les tiens.',
-      verdictQuote:
-        '« Après chaque crise, tout le monde repartait apaisé — et un peu admiratif. L’académie a vraiment besoin de toi, Onee-san Protectrice. »',
+        'Chaleur naturelle et calme olympien — tout le monde respire mieux près de toi, gare à qui touche aux tiens.',
+      verdictQuote: '« Chaque pièce s’apaise dès que tu y entres. »',
       duo: {
         title: 'Dandere Rêveur',
-        note: 'Tu offres le refuge bienveillant où son talent discret peut enfin briller.'
+        note: 'Tu offres le refuge où sa douceur peut enfin briller.'
       },
       nemesis: {
         title: 'Antihéros Impassible',
-        note: 'Refuse ton thé, jure de travailler seul, revient aussitôt avec une égratignure.'
+        note: 'Refuse ton aide, fait cavalier seul, revient blessé.'
       }
     },
     'deadpan-antihero': {
       title: 'Antihéros Impassible',
       badge: 'Loup Solitaire',
-      tagline: 'Humour sec, réflexes affûtés, tolérance zéro pour le blabla.',
+      tagline: 'Humour sec, réflexes affûtés, zéro blabla.',
       description:
-        'Pendant que les autres livrent un discours de cinq minutes sur le destin, tu as déjà réglé le problème et coulé un café noir. Cynique en surface mais fidèle à ton propre code, tes répliques sèches frappent plus fort que n’importe quelle attaque ultime.',
-      verdictQuote:
-        '« Tu as tenu tête à une éclipse, un rival et une gargouille sans même hausser un sourcil. Respect. Ta carte affiche : Antihéros Impassible. »',
+        'Tolérance zéro pour le blabla — pendant les grands discours, tu as déjà réglé la crise et pris un café noir.',
+      verdictQuote: '« Imperturbable face à une éclipse. Respect total. »',
       duo: {
         title: 'Kuudere Calculateur',
-        note: 'Deux esprits capables de valider un plan entier d’un simple haussement de sourcil.'
+        note: 'Un seul regard suffit pour valider tout un plan.'
       },
       nemesis: {
         title: 'Onee-san Protectrice',
-        note: 'Insiste pour que tu te reposes et manges un vrai repas. Très déstabilisant.'
+        note: 'Veut te forcer à te reposer. Très déstabilisant.'
       }
     },
     'dreamy-dandere': {
       title: 'Dandere Rêveur',
       badge: 'Empathe Stellaire',
-      tagline: 'Observateur discret avec toute une galaxie derrière le regard.',
+      tagline: 'Regard doux, toute une galaxie derrière les yeux.',
       description:
-        'Tu préfères contempler les constellations plutôt que réclamer la scène, mais tu captes chaque émotion subtile que les autres ratent. Doux, imaginatif et secrètement courageux quand tout se joue, tu laisses une lueur inoubliable autour de toi.',
-      verdictQuote:
-        '« Pas feutrés, intuition redoutable et un cœur plus grand que le clocher. Le miroir s’est illuminé pour toi — Dandere Rêveur. »',
+        'Discret, intuitif et secrètement courageux — tu perçois chaque émotion cachée que tous les autres ratent.',
+      verdictQuote: '« Pas feutrés, intuition fine, cœur d’étoile. »',
       duo: {
         title: 'Onee-san Protectrice',
-        note: 'Douceur bienveillante et intuition délicate — une alchimie purement réconfortante.'
+        note: 'Douceur bienveillante et intuition en parfaite harmonie.'
       },
       nemesis: {
         title: 'Farceur Charismatique',
-        note: 'Beaucoup trop bruyant, trop théâtral, et essaie toujours de te pousser sur scène.'
+        note: 'Trop bruyant, trop théâtral, veut toujours te mettre sur scène.'
       }
     },
     'charismatic-trickster': {
       title: 'Farceur Charismatique',
       badge: 'Fantôme de Velours',
-      tagline: 'Sourire malicieux, esprit vif, toujours un as dans la manche.',
+      tagline: 'Sourire malicieux, esprit vif, un as dans la manche.',
       description:
-        'Pour toi, les règles sont surtout des suggestions créatives — surtout quand les contourner a autant de panache. Mélangeant tactique éclair et malice théâtrale, tu fais rire tes amis, douter tes rivaux et briller chaque scène.',
-      verdictQuote:
-        '« Je jure que tu as fait un clin d’œil au Miroir Astral pour gratter des points bonus. Brillant, malicieux et stylé — Farceur Charismatique ! »',
+        'Esprit éclair et charme redoutable — tu plies juste assez les règles pour voler la vedette à chaque scène.',
+      verdictQuote: '« Brillant, malicieux et impossible à prévoir ! »',
       duo: {
         title: 'Antihéros Impassible',
-        note: 'Tu crées le chaos théâtral ; il soupire bruyamment et efface les traces.'
+        note: 'Tu crées le spectacle ; il soupire et efface les traces.'
       },
       nemesis: {
         title: 'Tsundere au Cœur Tendre',
-        note: 'Totalement immunisée à ton charme — du moins, elle le crie très fort.'
+        note: 'Jure être immunisée à ton charme (en criant très fort).'
       }
     }
   };

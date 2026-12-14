@@ -233,20 +233,34 @@
           <p id="result-verdict-quote" class="verdict-quote"></p>
         </header>
 
-        <!-- 3D Hover Tilt KimiType Profile Card -->
+        <!-- 3D Hover Tilt KimiType Profile Card (Hero Archetype First) -->
         <div id="result-card-wrapper" class="result-card-wrapper">
           <article id="result-card" class="result-card glass-panel">
             <div class="card-glare" aria-hidden="true"></div>
+            <div class="card-holo-sweep" aria-hidden="true"></div>
+
             <div class="card-top-bar">
               <span class="card-brand" data-i18n="cardBrand">KimiType Profile Card</span>
               <span id="result-code" class="card-code">ARC-01</span>
             </div>
 
-            <div class="card-grid">
+            <!-- HERO ARCHETYPE SPOTLIGHT -->
+            <div class="result-hero">
+              <span id="result-badge" class="archetype-badge">Archivist Verdict</span>
+              <h2 id="result-title" class="archetype-title">Archetype Title</h2>
+              <p id="result-tagline" class="archetype-tagline"></p>
+              <p id="result-description" class="archetype-description"></p>
+            </div>
+
+            <!-- SECONDARY DETAILS: PORTRAIT + STATS + AFFINITY -->
+            <div class="card-secondary-grid">
               <!-- Portrait Column -->
               <div class="portrait-column">
-                <div id="result-portrait-frame" class="portrait-frame">
-                  <!-- Jikan Portrait or Built-In SVG Fallback rendered by js/result-card.js -->
+                <div class="portrait-halo-wrap">
+                  <div class="portrait-aura-ring" aria-hidden="true"></div>
+                  <div id="result-portrait-frame" class="portrait-frame">
+                    <!-- Jikan Portrait or Built-In SVG Fallback rendered by js/result-card.js -->
+                  </div>
                 </div>
                 <div class="portrait-meta">
                   <span class="portrait-label" data-i18n="iconicResonance">Iconic Resonance</span>
@@ -255,17 +269,8 @@
                 </div>
               </div>
 
-              <!-- Archetype Details & Stats Column -->
+              <!-- Compact Stats & Affinity Column -->
               <div class="details-column">
-                <div class="archetype-heading">
-                  <span id="result-badge" class="archetype-badge">Archivist Verdict</span>
-                  <h2 id="result-title" class="archetype-title">Archetype Title</h2>
-                  <p id="result-tagline" class="archetype-tagline"></p>
-                </div>
-
-                <p id="result-description" class="archetype-description"></p>
-
-                <!-- 5 Personality Axes Animated Bars -->
                 <div class="stats-section">
                   <h3 class="section-mini-title" data-i18n="statsTitle">Soul Resonance Breakdown</h3>
                   <div id="result-stats-list" class="stats-list">
@@ -273,7 +278,6 @@
                   </div>
                 </div>
 
-                <!-- Best Duo Match & Natural Nemesis -->
                 <div class="affinity-grid">
                   <div class="affinity-card affinity-duo">
                     <span class="affinity-label" data-i18n="duoLabel">✦ Best Duo Match</span>
@@ -314,6 +318,10 @@
     </section>
 
   </div>
+
+  <!-- Global Juice / Particle FX Layer -->
+  <div id="impact-flash" class="impact-flash" aria-hidden="true"></div>
+  <div id="fx-layer" class="fx-layer" aria-hidden="true"></div>
 
   <!-- Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>

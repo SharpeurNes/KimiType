@@ -105,6 +105,10 @@
     // Initialize VN Engine
     window.KimiType.VNEngine.init(
       {
+        vnScreen: screens.vn,
+        stage: document.querySelector('.vn-stage'),
+        fxLayer: document.getElementById('fx-layer'),
+        impactFlash: document.getElementById('impact-flash'),
         backdrop: backdrop,
         location: document.getElementById('vn-location'),
         progressText: document.getElementById('vn-progress-text'),
@@ -132,6 +136,8 @@
 
     // Initialize Result Card
     window.KimiType.ResultCard.init({
+      fxLayer: document.getElementById('fx-layer'),
+      backdrop: backdrop,
       cardWrapper: document.getElementById('result-card-wrapper'),
       card: document.getElementById('result-card'),
       verdictQuote: document.getElementById('result-verdict-quote'),

@@ -20,9 +20,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Ice-Cold Tactician',
     tagline: 'Three moves ahead, zero wasted syllables.',
     description:
-      'You read a crowded room like a chessboard while everyone else is still arguing over the rules. Calm under fire and allergic to unnecessary drama, you keep your cards tucked close—yet the few people who earn your trust discover a fiercely reliable ally behind the frost.',
-    verdictQuote:
-      '"Honestly, I think you figured out my scoring system by Scene 3. Impressive—and mildly terrifying. Behold your true dossier, Calculating Kuudere."',
+      'Calm, sharp, and always three moves ahead—you skip the drama and quietly outplay the whole room.',
+    verdictQuote: '"You read the whole board before anyone blinked."',
     colors: ['#5ce1e6', '#60a5fa'],
     profile: { strategy: 5, composure: 5, mystery: 2, empathy: 1, chaos: 0 },
     character: {
@@ -47,9 +46,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'High-Voltage Wildcard',
     tagline: 'No plan, maximum heart, 100% main-character momentum.',
     description:
-      'You treat every locked door as an invitation to kick it open with confetti. Powered by infectious enthusiasm, questionable instincts, and genuine warmth, you somehow turn catastrophic detours into the best night anyone at the academy has ever had.',
-    verdictQuote:
-      '"My clipboard is smoking, two rules were rewritten in real time, and somehow I am smiling anyway. There is only one verdict for you—Chaotic Genki!"',
+      'Pure main-character sparks—you kick open every locked door with confetti and somehow turn chaos into magic.',
+    verdictQuote: '"Two rules broken, zero regrets, maximum joy!"',
     colors: ['#ff6b9d', '#ffd166'],
     profile: { chaos: 5, empathy: 5, strategy: 1, mystery: 1, composure: 0 },
     character: {
@@ -74,9 +72,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Spiky Exterior, Gold Core',
     tagline: 'Sharp comebacks on the outside, ride-or-die loyalty underneath.',
     description:
-      'You pretend you could not care less—right before pulling an all-nighter to fix your friend’s disaster. High standards and quick wit make you look intimidating at first glance, but anyone paying attention catches the unmistakable kindness behind every eye-roll.',
-    verdictQuote:
-      '"Wait, don’t cross your arms yet! You tried to act unbothered, yet your empathy score practically glowed off the page. Classic Soft-Hearted Tsundere."',
+      'All sharp comebacks on the outside—yet you’re secretly the first one pulling an all-nighter for your friends.',
+    verdictQuote: '"Acted unbothered, yet your heart gave you away!"',
     colors: ['#f472b6', '#fb7185'],
     profile: { empathy: 5, strategy: 4, chaos: 2, composure: 2, mystery: 0 },
     character: {
@@ -101,9 +98,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Arcane Night Owl',
     tagline: 'Quietly collecting forgotten lore while the world sleeps.',
     description:
-      'You gravitate toward moonlit libraries, strange curiosities, and conversations that skip straight past small talk. Independent and subtly brilliant, you solve problems with unconventional wisdom that makes everyone wonder what secret grimoire you have been reading.',
-    verdictQuote:
-      '"The Astral Mirror barely flickered before recognizing your wavelength. Wise, elusive, and a touch otherworldly—welcome, Midnight Solitary Mage."',
+      'Independent, perceptive, and quietly brilliant—you solve storms with rare wisdom while everyone else panics.',
+    verdictQuote: '"Wise, elusive, and unmistakably otherworldly."',
     colors: ['#a78bfa', '#5ce1e6'],
     profile: { mystery: 5, strategy: 5, composure: 2, empathy: 1, chaos: 1 },
     character: {
@@ -128,9 +124,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Velvet Guardian',
     tagline: 'Gentle smile, steel backbone, terrifying when someone messes with your crew.',
     description:
-      'You carry effortless warmth and calm authority wherever you walk. People naturally exhale around you because you notice who is left out, diffuse tension with grace, and draw an uncrossable line the moment someone tries to push around the people you care about.',
-    verdictQuote:
-      '"Every crisis you walked into left everyone calmer—and mildly in awe of you. The academy desperately needs you, Protective Onee-san."',
+      'Warm smile, unshakable poise—people exhale around you, and nobody dares mess with the ones you protect.',
+    verdictQuote: '"Every room feels safer the moment you walk in."',
     colors: ['#34d399', '#ffd166'],
     profile: { empathy: 5, composure: 5, strategy: 2, mystery: 1, chaos: 0 },
     character: {
@@ -155,9 +150,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Unbothered Lone Wolf',
     tagline: 'Dry humor, razor instincts, zero tolerance for nonsense.',
     description:
-      'While others deliver five-minute speeches about destiny, you already fixed the problem and brewed a black coffee. Cynical on the surface yet guided by a stubborn personal code, your deadpan one-liners hit harder than most people’s ultimate attacks.',
-    verdictQuote:
-      '"You stared down an eclipse, a rival, and a talking gargoyle without raising your pulse once. Respect. Your card reads: Deadpan Antihero."',
+      'Zero tolerance for nonsense—while others give speeches about destiny, you already fixed it and grabbed coffee.',
+    verdictQuote: '"Unbothered through an eclipse. Pure respect."',
     colors: ['#94a3b8', '#5ce1e6'],
     profile: { composure: 5, mystery: 4, chaos: 3, strategy: 2, empathy: 0 },
     character: {
@@ -182,9 +176,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Starlight Empath',
     tagline: 'Soft-spoken observer with an entire galaxy behind your eyes.',
     description:
-      'You prefer watching the constellations over fighting for the spotlight, yet you catch every subtle emotion everyone else misses. Gentle, imaginative, and quietly brave when it truly counts, you leave an unforgettable glow on everyone lucky enough to enter your orbit.',
-    verdictQuote:
-      '"Soft footsteps, razor-sharp intuition, and a heart louder than any bell tower. The mirror lit up in pure starlight for you—Dreamy Dandere."',
+      'Soft-spoken, deeply intuitive, and quietly brave—you catch every hidden feeling everyone else overlooks.',
+    verdictQuote: '"Quiet footsteps, razor intuition, starlight heart."',
     colors: ['#c084fc', '#f9a8d4'],
     profile: { mystery: 5, empathy: 5, composure: 2, chaos: 1, strategy: 0 },
     character: {
@@ -209,9 +202,8 @@ window.KimiType.ARCHETYPES = [
     badge: 'Velvet Phantom',
     tagline: 'Playful grin, sharp mind, always holding an ace up your sleeve.',
     description:
-      'Rules are more of a creative suggestion to you—especially when bending them looks this stylish. Blending quick-fire tactics with theatrical mischief, you keep friends laughing, rivals guessing, and every single scene ten times more entertaining.',
-    verdictQuote:
-      '"I swear you winked at the Astral Mirror and somehow talked it into giving you extra credit. Smooth, dangerous, and dazzling—Charismatic Trickster!"',
+      'Quick wit, velvet charm, and an ace up your sleeve—you bend the rules just enough to steal every scene.',
+    verdictQuote: '"Smooth, dangerous, and impossible to predict!"',
     colors: ['#38bdf8', '#ff6b9d'],
     profile: { chaos: 5, strategy: 5, mystery: 2, composure: 1, empathy: 1 },
     character: {
